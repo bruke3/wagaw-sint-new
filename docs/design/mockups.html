@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wagaw Sint New? Design mockup 2</title>
+<style>
+@font-face { font-family: Noto; font-weight: 500; src: url(fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2); unicode-range: U+1200-139F, U+2D80-2DDE, U+AB01-AB2E; }
+@font-face { font-family: Noto; font-weight: 800; src: url(fonts/noto-sans-ethiopic-ethiopic-800-normal.woff2); unicode-range: U+1200-139F, U+2D80-2DDE, U+AB01-AB2E; }
+@font-face { font-family: Noto; font-weight: 500; src: url(fonts/noto-sans-ethiopic-latin-500-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Noto; font-weight: 800; src: url(fonts/noto-sans-ethiopic-latin-800-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --green: #0a7540;
+  --green2: #096a3a;
+  --yellow: #fbc61a;
+  --red: #d2231a;
+  --blue: #1a5aa8;    /* Addis taxi */
+  --white: #fffdf6;   /* netela */
+  --coffee: #34180e;
+  --card: #ddb07a;
+  --wall: repeating-linear-gradient(90deg, var(--green) 0 13px, var(--green2) 13px 26px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #efe9dc; color: var(--coffee); font: 500 16px/1.5 Noto, Ebrima, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+:focus-visible { outline: 3px solid var(--coffee); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+svg { overflow: visible; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 10px; }
+.controls button { background: transparent; padding: 6px 12px; min-height: 36px; border-radius: 6px; }
+.controls button[aria-pressed=true] { background: var(--coffee); color: #fff; }
+.phone { position: relative; width: 390px; height: min(800px, calc(100vh - 70px)); min-height: 560px; margin: 0 auto 14px; background: var(--green); overflow: hidden; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+@media (max-width: 480px) {
+  .controls { padding: 4px; }
+  .controls button { padding: 4px 8px; font-size: 13px; }
+  .phone { width: 100%; height: calc(100dvh - 44px); min-height: 0; margin: 0; }
+}
+@media (max-width: 350px) { .controls { flex-wrap: nowrap; gap: 0; } .controls button { padding: 4px 6px; font-size: 12px; } }
+
+.tibeb { flex: none; height: 18px; background: var(--tibeb) repeat-x center / 24px 18px; }
+.main { background: var(--red); color: #fff; font-weight: 800; font-size: 19px; min-height: 54px; padding: 8px 20px; border-radius: 14px; width: 100%; }
+.plain { background: var(--white); min-height: 48px; padding: 6px 14px; border-radius: 14px; }
+.main:active, .tactic:active, .plain:active, .offer:active { transform: translateY(3px) scale(.98); }
+.small { font-size: 14px; }
+
+.tag { position: relative; background: var(--card); border-radius: 3px; padding: 24px 14px 12px; clip-path: polygon(0 0, 100% 0, 100% 62%, 98.5% 66%, 100% 71%, 99.5% 100%, 34% 100%, 31% 97%, 27% 100%, 0 100%, 1% 40%); }
+.tag::before { content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hole, var(--green2)); }
+.hang { transform-origin: 50% -60px; }
+.string { width: 2px; margin: 0 auto; background: var(--white); }
+.num { display: block; height: 1em; width: auto; fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.num.write path { stroke-dasharray: 1; animation: write .22s linear both; }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Shouts */
+.shout { position: absolute; z-index: 3; display: grid; place-items: center; width: 132px; height: 92px; font-size: 25px; font-weight: 800; line-height: 1.1; text-align: center; color: var(--red); transform: rotate(-9deg); animation: pop .35s cubic-bezier(.2, 1.9, .5, 1) both; }
+.shout svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+@keyframes pop { from { transform: rotate(8deg) scale(.2); } to { transform: rotate(-9deg) scale(1); } }
+
+/* Home */
+.home { background: var(--wall); overflow: hidden; }
+.home h1 { flex: none; text-align: center; font-size: 62px; line-height: 1.14; font-weight: 800; color: var(--yellow); text-shadow: 4px 4px 0 var(--red); padding: 18px 10px 0; }
+.home .street { flex: 1 1 auto; min-height: 0; width: 100%; display: block; }
+.home .taxi { transition: transform .75s cubic-bezier(.6, -.25, .9, .6); }
+.home .taxi.drive { transform: translateX(470px); }
+.home .call { animation: call 1.1s ease-in-out infinite alternate; transform-origin: 190px 178px; }
+@keyframes call { to { transform: rotate(-4deg); } }
+.home .foot { flex: none; background: var(--white); padding: 12px 20px 18px; display: grid; gap: 8px; }
+.home .foot p { text-align: center; }
+
+/* Mother's list */
+.list { background: var(--wall); padding: 0 18px 18px; }
+.list .peek { flex: 1 1 130px; min-height: 64px; max-height: 210px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+.list .peek svg { height: 250px; flex: none; margin-bottom: -112px; }
+.paper { background: var(--white); flex: 0 1 auto; min-height: 0; overflow: auto; }
+.paper > div:last-child { padding: 12px 18px 6px; }
+.paper h2 { font-size: 21px; line-height: 1.35; font-weight: 800; margin-bottom: 6px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding: 7px 0; border-top: 1px solid #a9c4e6; line-height: 1.4; }
+.row b { font-weight: 800; }
+.row .small { grid-column: 1; }
+.row .num { font-size: 25px; grid-column: 2; grid-row: 1 / span 2; }
+.row.done b { text-decoration: line-through; text-decoration-thickness: 3px; }
+.money { flex: none; margin: auto 0 0; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+.money .num { font-size: 29px; }
+
+/* Haggle */
+.top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 7px 16px; background: var(--blue); color: #fff; border-bottom: 5px solid var(--white); }
+.top .num { display: inline-block; font-size: 20px; vertical-align: -3px; }
+.stage { position: relative; flex: 1 1 auto; min-height: 190px; overflow: hidden; background: #f3dfae; }
+.stall { position: absolute; inset: 0; background: var(--wall); transform-origin: 40% 70%; transition: transform 1.3s ease-in; }
+.stall.away { transform: scale(.42); }
+.awning { position: absolute; top: 0; left: 0; width: 100%; height: 24px; }
+.stall .person { position: absolute; left: -2px; bottom: 26px; height: min(88%, 290px); }
+.counter { position: absolute; left: 0; right: 0; bottom: 0; height: 38px; background: var(--red) var(--mesob) repeat-x center / 38px 38px; }
+.cloth { position: absolute; left: 22px; bottom: 20px; width: 120px; }
+.price { position: absolute; top: 0; right: 12px; width: 150px; }
+.price .tag { min-height: 92px; }
+.price .old { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 18px; color: #56371f; }
+.price .old .num { font-size: 18px; }
+.price .now { font-size: 46px; }
+.price .now .num { max-width: 100%; }
+.drop { animation: swing .8s ease-out; }
+@keyframes swing { 25% { transform: rotate(9deg); } 50% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+.sheep { position: absolute; right: 2px; bottom: 26px; width: 96px; }
+.tea { position: absolute; right: 100px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tea span { background: var(--white); padding: 0 7px; border-radius: 4px; font-size: 13px; }
+.stage .shout { left: 4px; top: 22px; }
+.friend { position: absolute; left: 47%; bottom: 30px; height: 45%; animation: rise .3s cubic-bezier(.2, 1.6, .5, 1) both; }
+.friend svg { height: 100%; }
+.friend span { position: absolute; bottom: 88%; left: 20%; white-space: nowrap; background: var(--white); border-radius: 12px 12px 12px 0; padding: 3px 10px; font-weight: 800; font-size: 15px; z-index: 4; }
+@keyframes rise { from { transform: translateY(110%); } }
+.say { flex: none; background: var(--white); padding: 8px 16px; min-height: 76px; display: flex; align-items: center; }
+.say p { font-size: 17px; line-height: 1.42; }
+.moves { flex: none; background: var(--yellow); padding: 10px 12px 12px; display: grid; gap: 8px; }
+.tactics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tactic { background: var(--white); min-height: 44px; padding: 3px 10px; border-radius: 6px; text-align: left; font-size: 15px; line-height: 1.3; }
+.tactic:disabled { background: transparent; color: #5b3a10; text-decoration: line-through; cursor: default; }
+.bid { display: grid; grid-template-columns: 48px 1fr 48px 1.15fr; gap: 6px; align-items: center; }
+.bid .plain { padding: 0; font-size: 24px; line-height: 1; }
+.bid output { display: grid; place-items: center; }
+.bid output .num { font-size: 30px; }
+.offer, .end .main:not(.last) { background: var(--blue); }
+.offer { color: #fff; font-weight: 800; min-height: 48px; border-radius: 14px; padding: 4px 10px; }
+.end { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px; }
+.end .main { font-size: 16px; min-height: 50px; padding: 4px 10px; }
+.result { flex: none; padding: 12px 20px 18px; background: var(--yellow); display: grid; gap: 10px; }
+.result h2 { font-size: 22px; line-height: 1.3; font-weight: 800; }
+.result .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.result .pair .num { font-size: 36px; margin-top: 4px; }
+.hide { display: none !important; }
+
+/* Faces */
+.part { transition: transform .18s; }
+.talk .mouth { animation: talk .17s linear 6 alternate; transform-origin: 120px 162px; }
+@keyframes talk { to { transform: scaleY(.45); } }
+.m-tell .glasses { transform: translateY(17px) rotate(5deg); transform-origin: 120px 100px; }
+.m-tell .sweat { animation: drip 1s ease-in infinite; }
+@keyframes drip { from { transform: translateY(-6px); } to { transform: translateY(26px); opacity: 0; } }
+.m-shock .hat { transform: translateY(-34px) rotate(-12deg); transform-origin: 120px 60px; }
+.m-shock, .m-angry { animation: shake .09s linear 7 alternate; }
+@keyframes shake { from { translate: -4px 0; } to { translate: 4px 0; } }
+.m-cry .tears { animation: cry .35s linear infinite; stroke-dasharray: 9 7; }
+@keyframes cry { to { stroke-dashoffset: -16; } }
+.m-happy { animation: hop .28s ease-out 4 alternate; }
+@keyframes hop { to { translate: 0 -9px; } }
+.chew .jaw { animation: chew .5s ease-in-out infinite alternate; }
+@keyframes chew { from { transform: translateX(-3px); } to { transform: translate(3px, 2px); } }
+
+/* Verdict */
+.verdict .mom { flex: 1 1 auto; min-height: 0; position: relative; display: flex; justify-content: center; align-items: flex-end; background: var(--wall); overflow: hidden; }
+.verdict .mom.bad { background: var(--red); }
+.verdict .mom > .person { height: min(92%, 430px); max-width: 100%; margin-left: -70px; }
+.verdict .mom > .animal { position: absolute; right: 0; bottom: 34px; width: 152px; }
+.verdict .shout { left: 10px; top: 12px; width: 156px; height: 104px; }
+.verdict .tag { flex: none; margin: -44px 20px 0; text-align: center; z-index: 2; }
+.verdict .tag h1 { font-size: 30px; line-height: 1.25; font-weight: 800; }
+.verdict .body { flex: none; padding: 40px 24px 18px; margin-top: -30px; display: grid; gap: 10px; background: var(--yellow); }
+.verdict .quote { font-size: 18px; line-height: 1.4; text-align: center; }
+.verdict .home-money { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.verdict .home-money .num { font-size: 29px; }
+
+/* Sellers */
+.people { background: var(--white); overflow: auto; }
+.people .in { padding: 12px 16px 20px; }
+.people h1 { font-size: 24px; line-height: 1.35; font-weight: 800; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 10px; }
+.grid .pic { height: 132px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; background: var(--c); }
+.grid .pic svg { height: 146px; flex: none; margin-bottom: -22px; }
+.grid b { display: block; font-weight: 800; padding-top: 6px; }
+.grid p { font-size: 14px; line-height: 1.4; }
+.grid .unknown .pic svg { filter: brightness(0) opacity(.45); }
+
+@media (max-height: 740px) {
+  .stage { min-height: 150px; }
+  .say { min-height: 62px; padding-block: 5px; }
+  .say p { font-size: 15.5px; }
+  .moves { gap: 6px; padding-block: 8px; }
+  .tactic { font-size: 14px; }
+  .price .now { font-size: 36px; }
+  .price { width: 130px; }
+  .price .tag { padding: 20px 10px 6px; min-height: 72px; }
+  .price .old .num { font-size: 15px; }
+  .sheep { width: 70px; }
+  .tea { right: 74px; }
+  .stage .shout { width: 108px; height: 74px; font-size: 20px; top: 8px; }
+  .home h1 { font-size: 46px; padding-top: 10px; }
+  .verdict .mom > .animal { width: 118px; }
+  .verdict .shout { width: 122px; height: 80px; font-size: 20px; }
+  .paper h2 { font-size: 18px; }
+  .row { padding: 5px 0; }
+}
+@media (max-height: 600px) {
+  .stage { min-height: 126px; }
+  .top { padding-block: 3px; }
+  .counter { height: 28px; background-size: 28px 28px; }
+  .stall .person, .sheep { bottom: 18px; }
+  .cloth { width: 90px; bottom: 12px; }
+  .tea { bottom: 8px; }
+  .say { min-height: 0; }
+  .say p { font-size: 14px; line-height: 1.35; }
+  .result { padding: 6px 20px 8px; gap: 5px; }
+  .result h2 { font-size: 17px; }
+  .result .pair .num { font-size: 26px; }
+  .home h1 { font-size: 36px; }
+  .home .foot { padding: 8px 20px 10px; gap: 4px; }
+  .home .foot p { font-size: 14px; }
+  .list .peek { min-height: 40px; }
+  .verdict .tag h1 { font-size: 24px; }
+  .verdict .quote { font-size: 15px; }
+  .verdict .body { gap: 6px; padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="controls" id="controls" aria-label="Mockup controls"></nav>
+<div class="phone"><main class="screen" id="screen"></main></div>
+
+<script>
+/* Throwaway prototype: none of this code goes into the game. */
+let lang = "am", view = "home";
+const t = (am, en) => lang === "am" ? am : en;
+const $ = (s) => document.querySelector(s);
+const birr = (n) => n.toLocaleString("en-US");
+
+/* The seller's handwriting: each digit is drawn as marker strokes. */
+const DIGITS = {
+  0: ["M20 6C5 7 5 53 20 54S35 7 19 6"], 1: ["M12 17L22 6L20 54"],
+  2: ["M7 18C8 2 34 2 32 18C31 32 10 42 7 53L35 51"],
+  3: ["M8 10C20 0 34 8 30 20C28 27 20 28 15 28C30 27 36 38 31 47C26 57 10 55 6 47"],
+  4: ["M24 6L6 38L35 36", "M27 23L25 55"], 5: ["M31 6L12 8L10 27C22 20 35 27 33 40C31 55 12 57 6 48"],
+  6: ["M28 6C14 12 6 30 8 42C10 57 32 57 32 41C32 27 12 27 9 40"], 7: ["M6 9L34 7C26 22 20 38 17 55"],
+  8: ["M21 28C6 24 7 6 20 6S34 24 20 28S4 54 20 54S36 33 21 28"], 9: ["M31 19C31 4 9 4 9 19S30 32 31 18C32 34 28 46 22 55"],
+  ",": ["M8 51L4 62"]
+};
+function num(n, { strike, write } = {}) {
+  let x = 0, k = 0;
+  const marks = [...birr(n)].map((c) => {
+    const g = `<g transform="translate(${x} 0)">${DIGITS[c].map((d) => `<path pathLength="1" style="animation-delay:${k++ * .16}s" d="${d}"/>`).join("")}</g>`;
+    x += c === "," ? 14 : 42;
+    return g;
+  }).join("");
+  const line = strike ? `<path pathLength="1" d="M-4 38L${x * .5} 27L${x + 2} 24"/>` : "";
+  return `<svg class="num${write ? " write" : ""}" viewBox="0 0 ${x} 62" role="img" aria-label="${birr(n)}${strike ? t(" (የድሮ ዋጋ)", " (old price)") : ""}">${marks}${line}</svg>`;
+}
+
+/* Woven patterns, from netela borders and mesob baskets. */
+const tile = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`)}")`;
+document.documentElement.style.setProperty("--tibeb", tile(24, 18, `<path fill="#d2231a" d="M0 0h24v18H0z"/><path fill="#fbc61a" d="M0 0h24v2H0zM0 16h24v2H0zM12 3l9 6-9 6-9-6z"/><path fill="#0a7540" d="M12 6l4.5 3-4.5 3-4.500-3zM0 5l5 4-5 4zM24 5l-5 4 5 4z"/>`));
+document.documentElement.style.setProperty("--mesob", tile(38, 38, `<path fill="#fbc61a" d="M0 0h38v4H0zM0 34h38v4H0zM19 6L34 19 19 32 4 19z"/><path fill="#0a7540" d="M19 12l8 7-8 7-8-7z"/><path fill="#fffdf6" d="M0 12l7 7-7 7zM38 12l-7 7 7 7z"/>`));
+
+const shout = (text) => `<div class="shout" aria-hidden="true"><svg viewBox="0 0 132 92" preserveAspectRatio="none"><path fill="#fffdf6" d="M66 0l11 15L97 4l2 17 24-4-9 17 18 9-16 10 12 17-22-1-1 19-20-9-12 17-13-15-18 13-4-18-25 5 9-18L0 50l17-9L5 23l23 1 1-18 20 10z"/></svg>${text}</div>`;
+
+const awning = `<svg class="awning" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true">${[...Array(13)].map((_, i) => `<path d="M${i * 30} 0h30v11a15 12 0 0 1-30 0z" fill="${i % 2 ? "#fbc61a" : "#d2231a"}"/>`).join("")}</svg>`;
+
+/* Cartoon people: big heads, big noses, and a mood that takes over the whole face. */
+const HAIR = {
+  short: ["", "M60 98C48 22 192 22 180 98C174 66 150 58 120 58S66 66 60 98"],
+  afro: ["M46 112C4 60 44-8 120-8S236 60 194 112z", "M62 92C66 56 90 48 120 48S174 56 178 92C186 30 54 30 62 92"],
+  bun: ["M92 22a28 26 0 1 1 56 0a28 26 0 1 1-56 0", "M58 108C42 20 198 20 182 108C176 68 152 50 120 48C88 50 64 68 58 108"],
+  braids: ["M52 100C40 10 200 10 188 100L206 206H176L170 100H70L64 206H34z", "M58 100C48 18 192 18 182 100C174 64 150 52 120 48C90 52 66 64 58 100"],
+  tufts: ["M66 84C36 74 34 126 62 128zM174 84C204 74 206 126 178 128z", ""],
+  shuruba: ["M56 84C20 110 18 190 62 196H178C222 190 220 110 184 84z", "M58 104C38 -12 202 -12 182 104C176 70 152 52 120 50C88 52 64 70 58 104"]
+};
+function person(p, mood = "calm", cls = "") {
+  const big = mood === "shock", hidden = mood === "happy" && !p.mother, out = mood === "shock" || mood === "cry";
+  const r = big ? 23 : p.sleepy && mood === "calm" ? 15 : 18, look = mood === "tell" ? 9 : p.lx || 0;
+  const eye = (x) => mood === "joy" || mood === "cry"
+    ? `<path d="M${x - 17} ${mood === "cry" ? 98 : 106}Q${x} ${mood === "cry" ? 112 : 84} ${x + 17} ${mood === "cry" ? 98 : 106}" fill="none" stroke="#1d0f12" stroke-width="7" stroke-linecap="round"/>`
+    : `<circle cx="${x}" cy="100" r="${r}" fill="#fff"/>` + (hidden
+      ? `<text x="${x}" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#0a7540">ብር</text>`
+      : `<circle cx="${x + look}" cy="${100 + (p.ly || 0) + (mood === "tell" ? -4 : 0)}" r="${big ? 5 : 8}" fill="#1d0f12"/>`) +
+      (p.sleepy && mood === "calm" ? `<path d="M${x - 19} 101a19 19 0 0 1 38 0z" fill="${p.dark}"/>` : "");
+  const brows = { calm: ["M76 74Q94 62 112 74", "M128 74Q146 62 164 74"], tell: ["M76 64Q94 52 112 66", "M128 74Q146 66 164 76"], shock: ["M72 60Q92 44 112 58", "M128 58Q148 44 168 60"],
+    cry: ["M72 84Q92 76 108 64", "M132 64Q148 76 168 84"], angry: ["M72 66L112 84", "M128 84L168 66"], happy: ["M74 68Q94 54 112 66", "M128 66Q146 54 166 68"], joy: ["M74 70Q94 56 112 68", "M128 68Q146 56 166 70"] }[mood];
+  const red = "#6b1420", mouth = {
+    calm: p.flat ? `<path d="M100 168h40" stroke="${red}" stroke-width="7" stroke-linecap="round"/>` : `<path d="M96 160Q120 190 144 160z" fill="${red}"/><path d="M101 161h38l-5 7h-28z" fill="#fff"/>`,
+    tell: `<path d="M98 168q8-10 15 0t15 0 15 0" fill="none" stroke="${red}" stroke-width="6" stroke-linecap="round"/>`,
+    shock: `<ellipse cx="120" cy="174" rx="17" ry="22" fill="${red}"/><path d="M107 160h26l-3 8h-20z" fill="#fff"/><ellipse cx="120" cy="189" rx="10" ry="6" fill="#e8655f"/>`,
+    cry: `<path d="M92 184Q120 144 148 184z" fill="${red}"/><path d="M104 184Q120 170 136 184z" fill="#e8655f"/>`,
+    angry: `<path d="M98 176Q120 158 142 176" fill="none" stroke="${red}" stroke-width="8" stroke-linecap="round"/>`,
+    happy: `<path d="M88 158Q120 204 152 158z" fill="${red}"/><path d="M94 159h52l-7 10h-38z" fill="#fff"/><path d="M128 160h9v9h-9z" fill="#fbc61a"/>`,
+    joy: `<path d="M86 156Q120 212 154 156z" fill="${red}"/><path d="M92 157h56l-7 9h-42z" fill="#fff"/><path d="M104 183Q120 168 136 183Q120 196 104 183" fill="#e8655f"/>` }[mood];
+  const arm = (flip) => `<g ${flip ? `transform="translate(240 0) scale(-1 1)"` : ""}><path d="M34 262C2 214 8 130 40 92" fill="none" stroke="${p.netela ? "#fffdf6" : p.top}" stroke-width="34"/><path d="M26 116l22-38" stroke="${p.skin}" stroke-width="26" stroke-linecap="round"/><path d="M46 76l10-24M54 78l20-18M58 88l22-8" stroke="${p.skin}" stroke-width="11" stroke-linecap="round"/></g>`;
+  return `<svg class="person m-${mood} ${cls}" viewBox="0 0 240 260" aria-hidden="true">
+    <path fill="${p.hc}" d="${HAIR[p.hair][0]}"/>
+    <path fill="${p.top}" d="M8 262C12 212 58 196 120 196S228 212 232 262z"/>
+    ${p.netela ? `<path d="M8 262C12 212 58 196 98 196L156 262z" fill="#fffdf6"/><path d="M98 196l58 66h-32L74 199z" fill="#d2231a"/><path d="M93 201l54 61h-10L84 202z" fill="#fbc61a"/><path d="M84 202l53 60h-8L77 203z" fill="#0a7540"/>` : ""}
+    ${p.gabi ? `<path d="M8 262C12 212 58 196 92 198L120 262zM232 262C228 212 182 196 148 198L120 262z" fill="#fffdf6"/><path d="M92 198l28 64-16 0L80 199zM148 198l-28 64h16L160 199z" fill="#d2231a"/>` : ""}
+    <path d="M98 172h44v32c-10 16-34 16-44 0z" fill="${p.dark}"/>
+    <circle cx="58" cy="110" r="15" fill="${p.skin}"/><circle cx="182" cy="110" r="15" fill="${p.skin}"/>
+    ${p.hoops ? `<g fill="none" stroke="#fbc61a" stroke-width="5"><circle cx="54" cy="138" r="13"/><circle cx="186" cy="138" r="13"/></g>` : ""}
+    <path d="M60 98C56 30 184 30 180 98C183 154 162 ${big ? 206 : 192} 120 ${big ? 206 : 192}S57 154 60 98" fill="${p.skin}"/>
+    <path fill="${p.hc}" d="${HAIR[p.hair][1]}"/>
+    ${p.hair === "shuruba" ? `<path d="M120 46V22M103 48L98 25M137 48L142 25M87 55L79 35M153 55L161 35M73 67L66 52M167 67L174 52" stroke="#8a5f4d" stroke-width="4" stroke-linecap="round"/>` : ""}
+    <ellipse cx="78" cy="136" rx="13" ry="9" fill="${p.blush}"/><ellipse cx="162" cy="136" rx="13" ry="9" fill="${p.blush}"/>
+    ${eye(95)}${eye(145)}
+    ${p.hoops && mood !== "cry" && mood !== "joy" ? `<path d="M78 90l-10-7M76 98l-11-2M162 90l10-7M164 98l11-2" stroke="#1d0f12" stroke-width="5" stroke-linecap="round"/>` : ""}
+    <g fill="none" stroke="${p.bc || p.hc}" stroke-width="${p.hoops ? 7 : 11}" stroke-linecap="round"><path d="${brows[0]}"/><path d="${brows[1]}"/></g>
+    <g class="part mouth">${mouth}</g>
+    <path d="M120 100c-7 16-24 24-20 38 4 11 36 11 40 0 4-14-13-22-20-38" fill="${p.dark}"/>
+    ${p.beard ? `<path fill="${p.bc || p.hc}" d="M120 143C102 133 78 142 56 ${mood === "cry" ? 176 : mood === "shock" || mood === "happy" ? 128 : 150}C74 166 106 166 120 153C134 166 166 166 184 ${mood === "cry" ? 176 : mood === "shock" || mood === "happy" ? 128 : 150}C162 142 138 133 120 143"/>` : ""}
+    ${p.glasses ? `<g class="part glasses" fill="none" stroke="#1d0f12" stroke-width="6"><circle cx="95" cy="100" r="24"/><circle cx="145" cy="100" r="24"/><path d="M118 96q2-3 4 0M71 96l-14-4M169 96l14-4"/></g>` : ""}
+    ${p.cap ? `<g class="part hat"><path d="M56 76C50 6 178-2 186 64L220 78C184 82 92 62 56 76" fill="${p.cap}"/><path d="M57 70C92 54 150 54 187 62l1 8C150 62 92 62 56 78z" fill="#1d0f12" opacity=".35"/></g>` : ""}
+    ${mood === "tell" ? `<path class="sweat" d="M194 62c-8 12-11 17-11 22a11 11 0 0 0 22 0c0-5-3-10-11-22" fill="#7cc8f4"/>` : ""}
+    ${mood === "cry" ? `<path class="tears" d="M86 114V176M154 114V176" stroke="#7cc8f4" stroke-width="10" stroke-linecap="butt"/>` : ""}
+    ${mood === "angry" ? `<g fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round"><path d="M34 92q-12-8-4-18t-4-18M206 92q12-8 4-18t4-18"/></g>` : ""}
+    ${out ? arm() + arm(1) : ""}
+  </svg>`;
+}
+
+/* The animal you become: sheep if cheated, lion if you win. */
+function animal(kind, mood = "calm", cls = "", netela) {
+  const laugh = mood === "laugh";
+  const eyes = (y, gap) => laugh ? `<path d="M${60 - gap - 8} ${y + 2}q8-10 16 0M${60 + gap - 8} ${y + 2}q8-10 16 0" fill="none" stroke="#1d0f12" stroke-width="5" stroke-linecap="round"/>`
+    : `<g fill="#fff"><circle cx="${60 - gap}" cy="${y}" r="${mood === "shock" ? 11 : 9}"/><circle cx="${60 + gap}" cy="${y}" r="${mood === "shock" ? 11 : 9}"/></g><g fill="#1d0f12"><circle cx="${60 - gap - (mood === "side" ? 5 : 0)}" cy="${y}" r="4"/><circle cx="${60 + gap - (mood === "side" ? 5 : 0)}" cy="${y}" r="4"/></g>`;
+  const wear = netela ? `<path d="M10 132C14 104 36 98 60 98S106 104 110 132z" fill="#fffdf6"/><path d="M26 108l58 24H64L16 114z" fill="#d2231a"/><path d="M21 111l52 21h-7l-48-19z" fill="#fbc61a"/>` : "";
+  const body = {
+    sheep: `<g fill="#f4ecdc"><circle cx="34" cy="96" r="26"/><circle cx="86" cy="96" r="26"/><path d="M16 96h88v40H16z"/></g>${wear}
+      <path d="M30 54C4 44 0 62 8 70c8 6 18 0 24-6zM90 54c26-10 30 8 22 16-8 6-18 0-24-6z" fill="#7a5137"/>
+      <path d="M32 44C32 26 88 26 88 44C92 84 80 104 60 104S28 84 32 44" fill="#a3714f"/>
+      <g fill="#f4ecdc"><circle cx="38" cy="32" r="14"/><circle cx="60" cy="24" r="17"/><circle cx="82" cy="32" r="14"/><circle cx="60" cy="38" r="12"/></g>
+      ${eyes(60, 15)}<g class="jaw"><path d="M42 84C42 74 78 74 78 84S72 104 60 104 42 94 42 84" fill="#c69a78"/><path d="M54 80l6 6 6-6" fill="none" stroke="#5b3523" stroke-width="4" stroke-linecap="round"/>${laugh || mood === "shock" ? `<ellipse cx="60" cy="95" rx="9" ry="7" fill="#6b1420"/>` : `<path d="M50 95q10 5 20 0" fill="none" stroke="#5b3523" stroke-width="4" stroke-linecap="round"/><path d="M68 95l16 6M70 95l12-3" stroke="#0a7540" stroke-width="4" stroke-linecap="round"/>`}</g>`,
+    lion: `<path d="M20 90h80v46H20z" fill="#e59a1c"/>${wear}<path d="M60 0l13 11 17-5 6 16 17 4-1 17 13 12-9 15 5 17-16 7-3 17-18-1-10 14-14-9-14 9-10-14-18 1-3-17-16-7 5-17-9-15 13-12-1-17 17-4 6-16 17 5z" transform="translate(-1 -6)" fill="#8a3d12"/>
+      <circle cx="32" cy="34" r="10" fill="#e59a1c"/><circle cx="88" cy="34" r="10" fill="#e59a1c"/><path d="M28 54C28 24 92 24 92 54S78 96 60 96 28 84 28 54" fill="#fbc61a"/>${eyes(52, 14)}
+      <path d="M38 40q8-7 16-1M66 39q8-6 16 1" fill="none" stroke="#8a3d12" stroke-width="5" stroke-linecap="round"/><path d="M51 62h18l-9 11z" fill="#34180e"/><path d="M42 74Q60 98 78 74z" fill="#6b1420"/><path d="M47 75h7l-3 7zM66 75h7l-4 7z" fill="#fff"/>`,
+    fox: `<path d="M22 96h76v40H22z" fill="#c8571b"/>${wear}<path d="M24 50L18 4l32 22zM96 50l6-46-32 22z" fill="#c8571b"/><path d="M28 36l-3-19 15 11zM92 36l3-19-15 11z" fill="#34180e"/>
+      <path d="M16 50C30 20 90 20 104 50C96 78 76 100 60 104C44 100 24 78 16 50" fill="#c8571b"/><path d="M16 50C34 52 52 64 60 90C68 64 86 52 104 50C96 78 76 100 60 104C44 100 24 78 16 50" fill="#fffdf6"/>${eyes(50, 18)}<path d="M52 94h16l-8 11z" fill="#1d0f12"/><path d="M28 39l22 4M92 39l-22 4" stroke="#34180e" stroke-width="5" stroke-linecap="round"/>` };
+  return `<svg class="animal ${cls}" viewBox="0 0 120 132" aria-hidden="true">${body[kind]}</svg>`;
+}
+
+const LOOK = {
+  talker: { skin: "#9c5d38", dark: "#7d4526", blush: "#b5623f", hc: "#24140f", hair: "short", top: "#1a5aa8", beard: 1, glasses: 1, cap: "#34180e" },
+  proud: { skin: "#7b482c", dark: "#5f331d", blush: "#95502f", hc: "#1d0f12", hair: "afro", top: "#d2231a", hoops: 1, flat: 1, ly: 4 },
+  tired: { skin: "#b57a50", dark: "#96603a", blush: "#c9835a", hc: "#d9d2c6", bc: "#e9e3d8", hair: "tufts", top: "#34180e", gabi: 1, beard: 1, sleepy: 1, flat: 1 },
+  mother: { skin: "#945b39", dark: "#764427", blush: "#b0643f", hc: "#24140f", hair: "shuruba", top: "#0a7540", netela: 1, hoops: 1, mother: 1 },
+  weyala: { skin: "#8a5233", dark: "#6b3b21", blush: "#a45a38", hc: "#1d0f12", hair: "short", top: "#d2231a", cap: "#fbc61a", lx: -5 },
+  friend: { skin: "#a8683f", dark: "#88502d", blush: "#bd7049", hc: "#1d0f12", hair: "afro", top: "#fbc61a" }
+};
+const SELLERS = [
+  { c: "#0a7540", look: LOOK.talker, mood: "tell", am: "ወሬኛው", en: "The talker", tam: "ሲዋሽ መነጽሩ ይንሸራተታል፣ ላብ ያልበዋል፣ «እውነቴን ነው» ይላል።", ten: "When bluffing, his glasses slip, he sweats and says “I'm telling the truth.”" },
+  { c: "#fbc61a", look: LOOK.proud, am: "ኩሯ", en: "The proud one", tam: "ስትዋሽ ጆሮ ጌጧን ትነካለች።", ten: "When bluffing, she touches her earring." },
+  { c: "#1a5aa8", look: LOOK.tired, am: "እንቅልፋሙ", en: "The sleepy one", tam: "ሲዋሽ በድንገት ይነቃል።", ten: "When bluffing, he suddenly wakes up." },
+  { c: "#d2231a", unknown: 1, look: { ...LOOK.proud, hair: "braids" } },
+  { c: "#0a7540", unknown: 1, look: { ...LOOK.friend } },
+  { c: "#fbc61a", unknown: 1, look: { ...LOOK.proud, hair: "bun" } }
+];
+
+const NETELA = `<svg class="cloth" viewBox="0 0 128 44" aria-hidden="true"><path d="M4 12h112l8 30H0z" fill="#fffdf6"/><path d="M4 12L14 2h94l8 10z" fill="#e6dcc6"/><path d="M80 12h22l7 30H84z" fill="#d2231a"/><path d="M86 12h4l4 30h-5zM96 12h3l6 30h-4z" fill="#fbc61a"/><path d="M90 12h6l5 30h-7z" fill="#0a7540"/></svg>`;
+
+const ITEMS = [
+  { am: "ጀበና", en: "Jebena", near: 350, paid: 380 }, { am: "ጃንጥላ", en: "Umbrella", near: 400, paid: 430 },
+  { am: "ነጠላ", en: "Netela", near: 1300 }, { am: "የሻይ ብርጭቆ", en: "Tea glasses", near: 300 }, { am: "ብርድ ልብስ", en: "Blanket", near: 1500 }
+];
+const LEFT = 4190;
+
+/* One haggle, using the numbers from prototype/simulate.mjs */
+const TACTICS = [
+  { id: "defect", am: "ይሄ ምንድን ነው?", en: "What is this?", mood: "shock", cry: "እንዴ!", sam: "ይሄ ጉድለት አይደለም፣ ዲዛይን ነው!", sen: "That's not a defect. That's the design!" },
+  { id: "shop", am: "እዚያ ማዶ ይረክሳል", en: "It's cheaper over there", bad: 1, mood: "angry", cry: "ኤጭ!", sam: "እዚያ ማዶ ያለው ወንድሜ ነው። ዕቃ የሚወስደው ከእኔ ነው!", sen: "That's my brother's shop. He gets his goods from me!" },
+  { id: "friend", am: "ጓደኛዬን ልጠይቅ", en: "Let me ask my friend", good: 1, mood: "cry", cry: "ወይኔ!", sam: "ሁለት ሆናችሁ መጣችሁብኝ! እሺ፣ ልቀንስ።", sen: "Two of you against me! Fine, I'll go lower." },
+  { id: "broke", am: "ያለኝ ይሄ ብቻ ነው", en: "This is all I have", bad: 1, mood: "angry", cry: "ኤጭ!", sam: "ብር ሳይዙ መርካቶ መጡ? ለሽርሽር ነው?", sen: "You came to Merkato without money? Sightseeing?" },
+  { id: "regular", am: "ደንበኛ እኮ ነኝ!", en: "I'm a regular!", good: 1, mood: "cry", cry: "ወይኔ!", sam: "ደንበኛ ገደለኝ! እሺ፣ ለእርስዎ ልቀንስ።", sen: "My regulars will finish me! Fine, less for you." },
+  { id: "praise", am: "ሲያምር!", en: "How beautiful!", mood: "joy", cry: "አይደል?", sam: "የሠራችው አክስቴ ናት። ታሪኩን ልንገርዎት...", sen: "My aunt made it. Let me tell you the whole story..." }
+];
+const FLOOR = 1150, OPENING = 2400, PATIENCE = 6;
+let g, calm;
+const fresh = () => ({ ask: OPENING, old: [], used: {}, patience: PATIENCE, bid: 1000, last: 0, row: 0, turn: 0, walked: false, busy: false, done: null, tell: false, mood: "calm", cry: "", friend: false,
+  line: ["ይሄ ነጠላ? ንግሥት ሳባ ብታየው ትቀና ነበር! ለእርስዎ ብቻ 2,400።", "This netela? The Queen of Sheba would be jealous! For you alone, 2,400."] });
+g = fresh();
+const room = () => g.ask - FLOOR;
+const TELL = ["እውነቴን ነው፣ ከዚህ በታች አልችልም።", "I'm telling the truth, I can't go lower."];
+const HONEST = ["ከዚህ በታች ኪሳራ ነው።", "Any lower and I lose money."];
+
+/* A big reaction first, then the face settles, and that is when the tell shows. */
+function react(mood, cry, friend = false) {
+  Object.assign(g, { mood, cry, friend });
+  clearTimeout(calm);
+  const game = g;
+  calm = setTimeout(() => {
+    if (game !== g || g.done || g.busy) return;
+    Object.assign(g, { mood: g.tell ? "tell" : "calm", cry: "", friend: false, changed: false });
+    if (view === "haggle") draw();
+  }, 1700);
+  draw();
+}
+function settle(am, en, drop, cost, mood, cry, friend) {
+  const before = g.ask;
+  g.ask = Math.round((g.ask - drop) / 10) * 10;
+  g.changed = g.ask !== before;
+  if (g.changed) g.old = [...g.old, before].slice(-2);
+  g.patience = Math.max(0, g.patience - cost);
+  g.tell = g.patience > 0 && room() / FLOOR >= .2;
+  const extra = g.patience === 0 ? ["ሻዬ አለቀ። የመጨረሻ ዋጋ ነው።", "My tea is finished. Last price."] : g.tell ? TELL : HONEST;
+  g.line = [am + " " + extra[0], en + " " + extra[1]];
+  g.bid = Math.min(g.bid, g.ask);
+  react(mood, cry, friend);
+}
+function useTactic(x) {
+  g.turn++; g.row = 0; g.used[x.id] = 1;
+  settle(x.sam, x.sen, room() * (x.good ? .5 : x.bad ? 0 : .15), x.bad ? 2 : 1, x.mood, x.cry, x.id === "friend");
+}
+function makeOffer() {
+  g.turn++; g.row++;
+  const price = g.bid;
+  if (price >= FLOOR + room() * .5) return finish(price);
+  const drop = price > g.last ? (g.ask - Math.max(price, FLOOR)) * .16 * .5 ** (g.row - 1) : 0;
+  g.last = price;
+  if (price < FLOOR * .6) return settle("በዚህ ዋጋ ክሩንም አልሸጥም!", "I wouldn't sell you the thread for that!", drop, 2, "shock", "እንዴ?!");
+  if (g.row > 1) return settle("ቁጥር ብቻ? ትንሽ እንጫወት እንጂ።", "Only numbers? Let's chat a little.", drop, 1, "angry", "ኤጭ!");
+  settle(`${birr(price)}?! ልጆቼ ምን ይብሉ?`, `${birr(price)}?! What will my children eat?`, drop, 1, "shock", "እንዴ?!");
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function walk() {
+  g.turn++; g.row = 0; Object.assign(g, { busy: true, changed: false, tell: false, mood: "shock", cry: "", friend: false });
+  const game = g;
+  g.line = ["አንድ... ሁለት... ሦስት እርምጃ...", "One... two... three steps..."]; draw();
+  requestAnimationFrame(() => $(".stall")?.classList.add("away"));
+  await wait(1600);
+  if (game !== g || view !== "haggle") return;
+  g.busy = false;
+  if (!g.walked && g.patience > 0 && room() / FLOOR >= .2) {
+    g.walked = true;
+    settle("የት ይሄዳሉ? እንነጋገር እንጂ!", "Where are you going? Let's talk!", room() * (g.turn <= 2 ? .2 : .55), 1, "cry", "ኧረ ይምጡ!");
+  } else finish(null);
+}
+const rank = (p) => !p ? "none" : (OPENING - p) / (OPENING - FLOOR) >= .75 ? "lion" : (OPENING - p) / (OPENING - FLOOR) >= .45 ? "fox" : "sheep";
+function finish(price) {
+  clearTimeout(calm);
+  const r = rank(price);
+  Object.assign(g, { done: { price }, tell: false, changed: false, friend: false,
+    mood: r === "lion" ? "cry" : r === "none" ? "angry" : "happy", cry: r === "lion" ? "ወይኔ!" : r === "none" ? "ኤጭ!" : "ብር! ብር!",
+    line: r === "none" ? ["እሺ፣ በሰላም ይሂዱ።", "Alright. Go well."] : r === "lion" ? ["ዛሬ ምሳ አልበላም። ይመችዎት።", "No lunch for me today. Enjoy it."] : ["ይመችዎት! ነገም ይምጡ! ከነገ ወዲያም!", "Enjoy it! Come tomorrow! And the day after!"] });
+  draw(); $("#screen .main")?.focus({ preventScroll: true });
+}
+
+/* A nested picture inside the street scene. */
+const inset = (svg, x, y, w, h, clip) => svg.replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" ${clip ? `style="overflow:hidden" preserveAspectRatio="xMidYMin slice"` : ""} `);
+
+const VIEWS = {
+  home: () => `<div class="screen home"><h1>ዋጋው<br>ስንት ነው?</h1>
+    <svg class="street" viewBox="0 0 390 346" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path d="M-200 318h800v60h-800z" fill="#34180e"/><path d="M-200 340h800v6h-800z" fill="#fffdf6" stroke="#34180e" stroke-width="0"/><path d="M40 340h40v6H40zM130 340h40v6h-40zM220 340h40v6h-40zM310 340h40v6h-40z" fill="#34180e"/>
+      <g class="taxi">
+        <path d="M70 92h200v8H70zM84 100v16M170 100v16M256 100v16" fill="#34180e" stroke="#34180e" stroke-width="6"/>
+        ${inset(animal("sheep", "calm", "chew"), 84, 6, 82, 90)}
+        <path d="M182 50h46v42h-46z" fill="#fbc61a"/><path d="M190 38h18v14h-18zM213 42h12v10h-12z" fill="#d9a30c"/><path d="M190 62h30v4h-30zM190 74h30v4h-30z" fill="#d9a30c"/>
+        <circle cx="250" cy="74" r="18" fill="#d2231a"/><circle cx="250" cy="74" r="10" fill="#fffdf6"/><circle cx="250" cy="74" r="4" fill="#d2231a"/>
+        <path d="M14 290V150Q14 112 54 112H292Q318 112 332 142L352 190Q378 196 378 222V290z" fill="#fffdf6"/>
+        <path d="M14 214H377Q378 218 378 226V292Q378 304 366 304H26Q14 304 14 292z" fill="#1a5aa8"/>
+        <path d="M30 130h62v66H30z" fill="#bfe0f2"/><path d="M100 130h56v66h-56z" fill="#bfe0f2"/><path d="M236 130h56l26 62H236z" fill="#bfe0f2"/>
+        ${inset(person(LOOK.proud), 30, 134, 62, 62, 1)}${inset(person(LOOK.tired), 100, 134, 56, 62, 1)}${inset(person(LOOK.talker), 240, 136, 58, 58, 1)}
+        <path d="M164 126h64v178h-64z" fill="#12447f"/><path d="M164 126h64v88h-64z" fill="#e7e1d0"/>
+        <path d="M170 132h52v66h-52z" fill="#34180e"/>
+        <path d="M358 222h20v18h-20z" fill="#fbc61a"/><path d="M14 222h10v20H14z" fill="#d2231a"/><path d="M332 292h50v12h-50zM8 292h40v12H8z" fill="#34180e"/>
+        <circle cx="86" cy="302" r="31" fill="#1d0f12"/><circle cx="86" cy="302" r="14" fill="#d8d2c4"/><circle cx="306" cy="302" r="31" fill="#1d0f12"/><circle cx="306" cy="302" r="14" fill="#d8d2c4"/>
+        <g class="call"><path d="M206 214C236 232 262 220 280 196" fill="none" stroke="#d2231a" stroke-width="22" stroke-linecap="round"/><path d="M276 202l12-16" stroke="#8a5233" stroke-width="18" stroke-linecap="round"/><path d="M288 186l4-18M292 190l14-10" stroke="#8a5233" stroke-width="8" stroke-linecap="round"/>
+          ${inset(person(LOOK.weyala, "joy"), 140, 118, 110, 119, 0)}</g>
+        <g><path d="M238 62L372 54Q382 54 382 64V112Q382 122 372 122H292L262 146L266 122Q238 122 236 112z" fill="#fffdf6"/><text x="311" y="84" text-anchor="middle" font-size="22" font-weight="800" fill="#d2231a">መርካቶ!</text><text x="311" y="110" text-anchor="middle" font-size="22" font-weight="800" fill="#d2231a">መርካቶ!</text></g>
+      </g>
+    </svg>
+    <div class="tibeb"></div>
+    <div class="foot"><p>${t("እናቴ ልካኛለች። ብሩ ትንሽ ነው። ሻጮቹ ብልጥ ናቸው።", "Mom sent me. The money is short. The sellers are smart.")}</p><button class="main" data-go="list">${t("ታክሲ! ልግባ!", "Taxi! I'm getting in!")}</button><button class="plain" data-go="people">${t("የማውቃቸው ሻጮች", "Sellers I know")}</button></div></div>`,
+
+  list: () => `<div class="screen list"><div class="peek">${person(LOOK.mother, "angry")}</div><div class="paper"><div class="tibeb"></div><div><h2>${t("እነዚህን ግዛልኝ። በግ መሆን የለም!", "Buy me these. And no being a sheep!")}</h2><ul>
+    ${ITEMS.map((i) => `<li class="row ${i.paid ? "done" : ""}"><b>${t(i.am, i.en)}</b><span class="small">${i.paid ? t("ተገዛ", "Bought") : t("ጎረቤታችን የገዛችበት", "What our neighbor paid")}</span>${num(i.paid || i.near)}</li>`).join("")}</ul></div></div>
+    <div class="money"><span>${t("የቀረኝ ብር", "Money left")}</span>${num(LEFT)}</div>
+    <button class="main" data-go="haggle">${t("ነጠላ ልግዛ", "Buy the netela")}</button></div>`,
+
+  haggle: () => {
+    const level = g.patience / PATIENCE, off = g.busy ? "disabled" : "", final = g.patience === 0, d = g.done, r = d && rank(d.price);
+    const moves = `<div class="moves" style="${g.busy ? "visibility:hidden" : ""}">
+      <div class="tactics ${final ? "hide" : ""}">${TACTICS.map((x, i) => `<button class="tactic" data-tactic="${i}" ${g.used[x.id] || g.busy ? "disabled" : ""}>${t(x.am, x.en)}</button>`).join("")}</div>
+      <div class="bid ${final ? "hide" : ""}"><button class="plain" data-bid="-50" aria-label="${t("50 ቀንስ", "50 less")}" ${off}>−</button><output aria-label="${t("የእኔ ዋጋ", "My offer")} ${birr(g.bid)}">${num(g.bid)}</output><button class="plain" data-bid="50" aria-label="${t("50 ጨምር", "50 more")}" ${off}>+</button><button class="offer" data-do="offer" ${off}>${t("ይህን እከፍላለሁ", "Offer this")}</button></div>
+      <div class="end"><button class="plain" data-do="walk" ${off}>${t("ልሄድ ነው", "Walk away")}</button><button class="main ${final ? "last" : ""}" data-do="accept" ${off}>${t(`በ${birr(g.ask)} ልግዛ`, `Buy for ${birr(g.ask)}`)}</button></div></div>`;
+    const result = d && `<div class="result">${d.price
+      ? `<h2>${{ lion: t("ሻጩን አስለቀስኩት!", "I made the seller cry!"), fox: t("ጥሩ ነው። ግን ይቀንስ ነበር።", "Not bad. But there was more room."), sheep: t("በጉ እየሳቀብኝ ነው።", "Even the sheep is laughing at me.") }[r]}</h2>
+         <div class="pair"><div><span class="small">${t("የከፈልኩት", "I paid")}</span>${num(d.price)}</div><div><span class="small">${t("የሻጩ ሚስጥር ዋጋ", "Seller's secret limit")}</span>${num(FLOOR)}</div></div>`
+      : `<h2>${t("ማንም አልጠራኝም። ነጠላው ቀረ።", "Nobody called me back. No netela.")}</h2><p>${t("መሄድ የሚሠራው ሻጩ ሲዋሽ ነው።", "Walking away works when the seller is bluffing.")}</p>`}
+      <button class="main" data-go="verdict">${t("ወደ እናቴ", "Home to Mom")}</button><button class="plain" data-do="again">${t("እንደገና ልሞክር", "Try this seller again")}</button></div>`;
+    const sheep = d ? { lion: "shock", fox: "calm", sheep: "laugh", none: "side" }[r] : g.mood === "shock" ? "shock" : g.tell ? "side" : "calm";
+    return `<div class="screen"><div class="top"><span>${t("ነጠላ፣ 3ኛ ከ5", "Netela, 3 of 5")}</span><span>${t("ብር", "Money")} ${num(LEFT)}</span></div>
+      <div class="stage"><div class="stall">${awning}${person(LOOK.talker, g.mood, g.cry && g.mood !== "shock" && g.mood !== "cry" ? "talk" : "")}
+        ${g.friend ? `<div class="friend">${person(LOOK.friend, "joy")}<span>${t("እኔ በ800 ገዛሁ!", "I got mine for 800!")}</span></div>` : ""}
+        ${animal("sheep", sheep, "sheep" + (sheep === "calm" || sheep === "side" ? " chew" : ""))}<div class="counter"></div>${NETELA}
+        <div class="tea ${g.friend ? "hide" : ""}"><span>${t("ትዕግስት", "Patience")} ${g.patience}</span><svg width="30" height="42" viewBox="0 0 30 42" aria-hidden="true"><path d="M2 0h26l-4 42H6z" fill="#fff" opacity=".85"/><clipPath id="gl"><path d="M4 2h22l-3.5 38h-15z"/></clipPath><rect x="0" width="30" y="${40 - 34 * level}" height="${34 * level}" fill="#a8481c" clip-path="url(#gl)"/></svg></div>
+        <div class="price hang ${g.changed ? "drop" : ""}"><div class="string" style="height:14px"></div><div class="tag"><div class="old">${g.old.map((o) => num(o, { strike: 1 })).join("")}</div><div class="now">${num(g.ask, { write: g.changed })}</div></div></div>
+        ${g.cry ? shout(g.cry) : ""}</div></div>
+      <div class="tibeb"></div><div class="say"><p aria-live="polite">${t(...g.line)}</p></div>${result || moves}</div>`;
+  },
+
+  verdict: () => {
+    const p = g.done ? g.done.price : 2100, r = rank(p), home = LEFT - (p || 0) - 350 - 1600;
+    const v = {
+      lion: ["joy", "እልልልል!", t("የመርካቶ አንበሳ", "The lion of Merkato"), t("«ልጄ! እኔ ብሄድ ግን በግማሽ እገዛው ነበር።»", "“My child! I'd have got it for half, though.”")],
+      fox: ["calm", "እህህ...", t("ብልጥ ቀበሮ", "A clever fox"), t("«ደህና ነው። ጎረቤታችን ግን በ1,300 ገዝታለች።»", "“It's alright. Our neighbor paid 1,300, though.”")],
+      sheep: ["shock", "ወይኔ ልጄ!", t("ዛሬ በጉ እኔ ነኝ", "Today, I'm the sheep"), t(`«በ${birr(p || 0)}?! ሻጩ ሰርግ ሊደግስ ነው?»`, `“${birr(p || 0)}?! Is the seller paying for a wedding?”`)],
+      none: ["angry", "ነጠላውስ?", t("ባዶ እጄን መጣሁ", "Came home empty-handed"), t("«ለጎረቤት ምን ልበል?»", "“What do I tell the neighbor?”")]
+    }[r];
+    return `<div class="screen verdict"><div class="mom ${r === "lion" || r === "fox" ? "" : "bad"}">${person(LOOK.mother, v[0])}${r === "none" ? animal("sheep", "laugh") : animal(r, r === "sheep" ? "side" : "calm", r === "sheep" ? "chew" : "", 1)}${shout(v[1])}</div>
+      <div class="tag"><h1>${v[2]}</h1></div>
+      <div class="body"><p class="quote">${v[3]}</p>
+      <div class="home-money"><span>${t("ለእናቴ የተመለሰ ብር", "Money back to Mom")}</span>${num(Math.max(0, home))}</div>${home < 0 ? `<p class="small" style="text-align:center">${t("ለብርድ ልብሱ የሚሆን ብር አልቀረም።", "There was no money left for the blanket.")}</p>` : ""}
+      <button class="main">${t("ለጓደኛ ላክ", "Send to a friend")}</button><button class="plain" data-do="again">${t("እንደገና ወደ ገበያ", "Back to the market")}</button></div></div>`;
+  },
+
+  people: () => `<div class="screen people"><div class="tibeb"></div><div class="in"><h1>${t("የማውቃቸው ሻጮች", "Sellers I know")}</h1><p>${t("ሲዋሹ ምን ያደርጋሉ?", "What do they do when they bluff?")}</p><ul class="grid">
+    ${SELLERS.map((s) => `<li class="${s.unknown ? "unknown" : ""}"><div class="pic" style="--c:${s.c}">${person(s.look, s.mood)}</div><b>${s.unknown ? t("ገና አልተዋወቅንም", "Not met yet") : t(s.am, s.en)}</b><p>${s.unknown ? t("ገበያ ውስጥ ይፈልጓቸው።", "Look for them at the market.") : t(s.tam, s.ten)}</p></li>`).join("")}</ul></div></div>`
+};
+const NAMES = { home: "Home", list: "List", haggle: "Haggle", verdict: "Verdict", people: "Sellers" };
+
+function draw() {
+  document.documentElement.lang = lang;
+  const key = Object.entries(document.activeElement?.dataset || {})[0];
+  $("#screen").innerHTML = VIEWS[view]();
+  $("#controls").innerHTML = Object.entries(NAMES).map(([k, n]) => `<button data-go="${k}" aria-pressed="${k === view}">${n}</button>`).join("") + `<button data-do="lang">${lang === "am" ? "English" : "አማርኛ"}</button>`;
+  if (key) document.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({ preventScroll: true });
+}
+async function go(to) {
+  if (view === "home" && to === "list") { $(".taxi").classList.add("drive"); await wait(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750); if (view !== "home") return; }
+  if (to === "haggle" && (g.done || g.busy)) g = fresh();
+  view = to; g.changed = false; draw();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.go) go(d.go);
+  else if (d.tactic) useTactic(TACTICS[d.tactic]);
+  else if (d.bid) { g.bid = Math.max(50, Math.min(g.ask, g.bid + Number(d.bid))); g.changed = false; draw(); }
+  else if (d.do === "offer") makeOffer();
+  else if (d.do === "accept") finish(g.ask);
+  else if (d.do === "walk") walk();
+  else if (d.do === "again") { g = fresh(); view = "haggle"; draw(); }
+  else if (d.do === "lang") { lang = lang === "am" ? "en" : "am"; g.changed = false; draw(); }
+});
+draw();
+</script>
+</body>
+</html>

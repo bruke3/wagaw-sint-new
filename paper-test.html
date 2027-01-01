@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wagaw Sint New? Paper test</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  :root { --ink: #1d1a16; --soft: #5c554b; --line: #b9b0a2; --seller: #a63a1e; --buyer: #1f5a52; }
+  body { margin: 0; color: var(--ink); background: #e9e5dd; font: 10.5pt/1.45 "Segoe UI", "Noto Sans Ethiopic", Ebrima, Nyala, Kefa, sans-serif; }
+  .page { width: 190mm; min-height: 276mm; margin: 8mm auto; padding: 8mm; background: #fff; }
+  h1 { font-size: 23pt; line-height: 1.15; margin: 0 0 1mm; }
+  h2 { font-size: 13pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  ol, ul { margin: 0; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  .soft { color: var(--soft); }
+  .say { border: 1.5px solid var(--ink); padding: 3mm 4mm; margin: 2mm 0; }
+  .say p:last-child { margin: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid var(--line); padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  .blank td { height: 15mm; }
+  .tally td { height: 7mm; padding-block: 1mm; }
+  .sheet { display: grid; }
+  .secrets { grid-template-columns: 1fr 1fr; grid-auto-rows: 40.5mm; }
+  .tactics { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 61mm; }
+  .card { border: 1px dashed var(--line); padding: 3.5mm; display: flex; flex-direction: column; break-inside: avoid; overflow: hidden; }
+  .role { align-self: flex-start; font-size: 8.5pt; font-weight: 600; padding: .3mm 2mm; border: 1.5px solid currentColor; }
+  .seller .role { color: #fff; background: var(--seller); border-color: var(--seller); }
+  .buyer .role { color: var(--buyer); }
+  .am { font-size: 11pt; line-height: 1.45; }
+  .en { font-size: 8.5pt; line-height: 1.35; color: var(--soft); }
+  .limit { font-size: 13pt; font-weight: 700; margin: 1.5mm 0 0; }
+  .title { font-size: 15pt; line-height: 1.3; font-weight: 700; margin-top: 2mm; }
+  .tactics .am { font-size: 10pt; margin-top: 2mm; }
+  .tactics .en { margin-top: auto; }
+  .tactics .title + .en { margin-top: 0; }
+  @media print {
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin: 0; padding: 0; min-height: 0; break-after: page; }
+    .page:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>ዋጋው ስንት ነው?</h1>
+  <p class="soft">Paper test. The Amharic and the prices are first drafts: correct both before testing.</p>
+
+  <h2>What we want to learn</h2>
+  <p>Are tactics more fun than trading numbers, and does the fun survive when people can't see each other's faces?</p>
+
+  <h2>Who you need</h2>
+  <p>Four pairs (8 people), about 20 minutes per pair. You are the observer: you keep time, take notes, and join in when a card says so.</p>
+
+  <h2>Before you start</h2>
+  <ol>
+    <li>Cut out the cards on pages 2 and 3.</li>
+    <li>Read this to the players:</li>
+  </ol>
+  <div class="say">
+    <p class="am">አንድ ሰው ሻጭ፣ አንድ ሰው ገዢ ይሆናል። ሁለቱም የሚስጥር ዋጋ አላቸው። ሁለት ደቂቃ አለ። ከመጥፎ ስምምነት አለመስማማት ይሻላል።</p>
+    <p class="en">One person sells and one buys. Both have a secret price. You have two minutes. No deal is better than a bad deal.</p>
+  </div>
+
+  <h2>The rounds</h2>
+  <table>
+    <tr><th>Round</th><th>Item</th><th>Pairs 1 and 3</th><th>Pairs 2 and 4</th></tr>
+    <tr><td>Practice</td><td>ጀበና / Jebena</td><td colspan="2">Haggle freely, no cards. Don't record it.</td></tr>
+    <tr><td>1 and 2</td><td>ጃንጥላ / Umbrella, then ጫማ / Shoes</td><td>Numbers only</td><td>Tactic cards</td></tr>
+    <tr><td>3 and 4</td><td>ማዳመጫ / Earphones, then ጃኬት / Jacket</td><td>Tactic cards</td><td>Numbers only</td></tr>
+    <tr><td>5</td><td>ነጠላ / Netela</td><td colspan="2">Tactic cards, but by Telegram chat from separate rooms</td></tr>
+  </table>
+  <p class="soft" style="margin-top:2mm">Players swap roles every round. Half the pairs start with cards, so the second style doesn't win just because people have warmed up.</p>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><b>Every round:</b> each player reads only their own secret card. The seller names the first price. Stop at two minutes.</li>
+    <li><b>Numbers only:</b> players may say only prices, "እሺ" (okay) and "አይ" (no).</li>
+    <li><b>Tactic cards:</b> players talk freely. Each holds their ALWAYS card plus two random cards from their own role. Each card works once per round.</li>
+    <li><b>Chat round:</b> use a Telegram group with both players and the observer. Type a card's name to play it. For "I'm leaving", type it and stop replying; the seller gets 20 seconds instead of 5. For "Let me ask my friend", send your secret price to the observer privately.</li>
+    <li><b>Score:</b> the seller earns the price minus their limit. The buyer earns their limit minus the price. No deal is 0 for both. Breaking your own limit gives a minus score.</li>
+  </ul>
+
+  <h2>After round 5, ask</h2>
+  <ul>
+    <li>"Which round do you remember most? What happened?"</li>
+    <li>"One more round? You choose: cards or numbers."</li>
+  </ul>
+  <p style="margin-top:2mm">Don't ask "Is this a good idea?" Friends will say yes to be polite.</p>
+</section>
+
+<section class="page"><div class="sheet secrets" id="secrets"></div></section>
+<section class="page"><div class="sheet tactics" id="tactics"></div></section>
+
+<section class="page">
+  <h1>Results</h1>
+  <p class="soft">Write what people did, not what they said they thought.</p>
+  <table class="blank">
+    <tr><th style="width:12mm">Pair</th><th>Laughs: numbers</th><th>Laughs: cards</th><th>Laughs: chat</th><th>Wanted another round? Which style?</th><th style="width:48mm">Best moment</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Which cards worked?</h2>
+  <p>Add one mark each time a card is played.</p>
+  <table class="tally" id="tally"><tr><th style="width:75mm">Card</th><th>Got a reaction</th><th>Fell flat</th></tr></table>
+
+  <h2>Decision</h2>
+  <ul>
+    <li><b>The idea works</b> if at least 3 of 4 pairs laugh more with cards than with numbers, and at least 3 of 4 choose another round with cards.</li>
+    <li><b>It can work on a phone</b> if at least 2 of 4 pairs also laugh in the chat round.</li>
+    <li><b>Fun face to face but flat in chat?</b> Then it may be a party game for one phone, not an online duel.</li>
+  </ul>
+</section>
+
+<script>
+const items = [
+  ["ጀበና", "Jebena (practice)", 250, 450,
+    "እጀታው አንዴ ተሰብሮ ተጣብቋል።", "The handle broke once and was glued back.",
+    "የቤታችንን ጀበና የሰበርኩት እኔ ነኝ። እናቴ ገና አላወቀችም።", "I broke the jebena at home. Mom doesn't know yet."],
+  ["ጃንጥላ", "Umbrella (round 1)", 300, 500,
+    "40 ጃንጥላ ቀርቶኛል። ክረምቱም እያለቀ ነው።", "I have 40 umbrellas left and the rainy season is ending.",
+    "ውጭ እየዘነበ ነው። ፈተና ሊጀመር ነው።", "It's raining outside and my exam is about to start."],
+  ["ጫማ", "Shoes (round 2)", 1800, 2000,
+    "የመጨረሻው ጥንድ ነው። አንዱ ከሌላው ትንሽ ይሰፋል።", "It's the last pair. One is slightly bigger than the other.",
+    "ነገ ሰርግ አለብኝ። የድሮው ጫማዬ ተቀዷል።", "I have a wedding tomorrow and my old shoes are torn."],
+  ["ማዳመጫ", "Earphones (round 3)", 400, 700,
+    "«ኦሪጅናል ነው» እላለሁ። እውነቱን ግን አላውቅም።", "I say they're original. Honestly, I don't know.",
+    "ጓደኛዬ ተመሳሳዩን በ500 ብር ገዛሁ ብሏል።", "My friend says he got the same ones for 500 birr."],
+  ["ጃኬት", "Jacket (round 4)", 1400, 1600,
+    "ዛሬ እስካሁን ምንም አልሸጥኩም።", "I haven't sold anything yet today.",
+    "ሌላ ሱቅ ተመሳሳይ አይቻለሁ። ይሄ ቀለም ግን የለም።", "I saw the same one in another shop, but not in this color."],
+  ["ነጠላ", "Netela (round 5)", 1100, 1500,
+    "የሠራችው እናቴ ናት። በርካሽ ብሸጠው ትቆጣኛለች።", "My mother made it. She'll be angry if I sell it cheap.",
+    "ለእናቴ ስጦታ ነው። የታክሲ ብር ማስቀረት አለብኝ።", "It's a gift for my mom, and I must keep taxi money."]
+];
+const tactics = [
+  ["seller", 1, "የመጨረሻ ዋጋ!", "Last price!", "ዋጋ ይናገሩ። ከዚያ ሁለታችሁም ዝም በሉ። መጀመሪያ የተናገረ ሰው ዋጋውን ያሻሽላል።", "Name a price, then both go silent. Whoever speaks first must improve their offer."],
+  ["seller", 0, "ሻይ ይምጣ!", "Bring tea!", "ገዢውን ሻይ ይጋብዙ። ለ20 ሰከንድ ገዢው መሄድ አይችልም።", "Offer the buyer tea. They can't walk away for 20 seconds."],
+  ["seller", 0, "ኪሳራ ነው!", "I'm losing money!", "ኪሳራዎን በጣም አጋነው ይንገሩ። ገዢው ከሳቀ፣ ዋጋ ይጨምራል።", "Exaggerate your terrible loss. If the buyer laughs, they raise their offer."],
+  ["seller", 0, "ሌላ ገዢ አለ", "Someone else wants it", "ታዛቢው ሌላ ገዢ ሆኖ ዋጋ ይናገራል። ገዢው አንድ ጥያቄ ሊጠይቀው ይችላል።", "The observer plays a rival buyer and names a price. The buyer may ask them one question."],
+  ["seller", 0, "ይሄን ልጨምር", "I'll throw this in", "አጠገብዎ ያለ ማንኛውንም ነገር በነጻ ይጨምሩ። ገዢው ዋጋ ይጨምራል ወይም ስጦታውን ይመልሳል።", "Add any object near you for free. The buyer raises their offer or returns the gift."],
+  ["seller", 0, "እስቲ ይንኩት!", "Just feel it!", "ዕቃውን ያወድሱ። ገዢው ዋጋ ከመናገሩ በፊት አንድ ጥሩ ነገር ስለ ዕቃው ይናገራል።", "Praise the item. The buyer must say one nice thing about it before their next offer."],
+  ["buyer", 1, "በቃ፣ ልሄድ ነው", "Fine, I'm leaving", "ተነስተው ሦስት እርምጃ ይሂዱ። ሻጩ በ5 ሰከንድ ውስጥ ዋጋ ካልቀነሰ፣ ዙሩ ያለ ስምምነት ያበቃል።", "Stand up and take three steps. If the seller doesn't lower the price in 5 seconds, the round ends with no deal."],
+  ["buyer", 0, "ይሄ ምንድን ነው?", "What is this?", "በዕቃው ላይ እውነተኛ ወይም የፈጠራ ጉድለት ያሳዩ። ሻጩ ያብራራል ወይም ዋጋ ይቀንሳል።", "Point out a defect, real or invented. The seller explains it or lowers the price."],
+  ["buyer", 0, "እዚያ ማዶ ይረክሳል", "It's cheaper over there", "የሌላ ሱቅ ዋጋ ይናገሩ። ሻጩ ስለ ሱቁ አንድ ጥያቄ ይጠይቃል። ካመነቱ ዋጋ ይጨምሩ።", "Name another shop's price. The seller asks one question about it. If you hesitate, raise your offer."],
+  ["buyer", 0, "ጓደኛዬን ልጠይቅ", "Let me ask my friend", "የሚስጥር ዋጋዎን ለታዛቢው ያሳዩ። ታዛቢው ጮክ ብሎ አንድ ዓረፍተ ነገር ይናገራል። ሊረዳ ወይም ሊያበላሽ ይችላል።", "Show the observer your secret price. They say one sentence out loud, helpful or not."],
+  ["buyer", 0, "ያለኝ ይሄ ብቻ ነው", "This is all I have", "የያዙትን ብር ይናገሩ። ከዚያ በላይ ለመክፈል፣ ብሩ ከየት እንደመጣ ማስረዳት አለብዎት።", "Say how much you have. To pay more later, you must explain where the extra money came from."],
+  ["buyer", 0, "ደንበኛ እኮ ነኝ!", "I'm a regular!", "ባለፈው ጊዜ እዚህ የገዙትን ይንገሩ። ሻጩ ያስታውሳል እና ትንሽ ይቀንሳል፣ ወይም ይክዳል።", "Describe what you bought here last time. The seller remembers and gives a little off, or denies it."]
+];
+const role = { seller: "ሻጭ / SELLER", buyer: "ገዢ / BUYER" };
+const secret = (who, it, limitAm, limitEn, am, en) => `
+  <div class="card ${who}"><span class="role">${role[who]} · ${it[0]} / ${it[1]}</span>
+  <div class="limit">${limitAm}</div><div class="en">${limitEn}</div>
+  <div class="am" style="margin-top:1.5mm">${am}</div><div class="en">${en}</div></div>`;
+document.getElementById("secrets").innerHTML = items.map(it =>
+  secret("seller", it, `ከ${it[2]} ብር በታች አልሸጥም`, `I won't sell below ${it[2]} birr`, it[4], it[5]) +
+  secret("buyer", it, `ከ${it[3]} ብር በላይ አልከፍልም`, `I won't pay more than ${it[3]} birr`, it[6], it[7])).join("");
+document.getElementById("tactics").innerHTML = tactics.map(t => `
+  <div class="card ${t[0]}"><span class="role">${role[t[0]]}${t[1] ? " · ALWAYS" : ""}</span>
+  <div class="title">${t[2]}</div><div class="en">${t[3]}</div>
+  <div class="am">${t[4]}</div><div class="en">${t[5]}</div></div>`).join("");
+document.getElementById("tally").insertAdjacentHTML("beforeend", tactics.map(t =>
+  `<tr><td>${t[2]} / ${t[3]}</td><td></td><td></td></tr>`).join(""));
+</script>
+</body>
+</html>

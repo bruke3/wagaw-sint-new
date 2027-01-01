@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wagaw Sint New? Design mockup</title>
+<style>
+@font-face { font-family: Noto; font-weight: 500; src: url(fonts/noto-sans-ethiopic-ethiopic-500-normal.woff2); unicode-range: U+1200-139F, U+2D80-2DDE, U+AB01-AB2E; }
+@font-face { font-family: Noto; font-weight: 800; src: url(fonts/noto-sans-ethiopic-ethiopic-800-normal.woff2); unicode-range: U+1200-139F, U+2D80-2DDE, U+AB01-AB2E; }
+@font-face { font-family: Noto; font-weight: 500; src: url(fonts/noto-sans-ethiopic-latin-500-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Noto; font-weight: 800; src: url(fonts/noto-sans-ethiopic-latin-800-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --shade: #c3e3dd;   /* daylight through a turquoise tarpaulin */
+  --tarp: #0b6570;
+  --basin: #cf2c66;   /* pink plastic basins */
+  --card: #ddb07a;    /* cardboard */
+  --marker: #241b4b;
+  --sack: #fbfdfc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #e7efed; color: var(--marker); font: 500 16px/1.5 Noto, Ebrima, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+/* Mockup controls, not part of the game */
+.controls { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 10px; }
+.controls button { background: transparent; padding: 6px 12px; min-height: 36px; border-radius: 6px; }
+.controls button[aria-pressed=true] { background: var(--marker); color: #fff; }
+
+.phone { position: relative; width: 390px; height: min(800px, calc(100vh - 70px)); min-height: 560px; margin: 0 auto 14px; background: var(--shade); overflow: hidden; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+@media (max-width: 480px) {
+  .controls { padding: 4px; }
+  .controls button { padding: 4px 8px; font-size: 13px; }
+  .phone { width: 100%; height: calc(100dvh - 44px); min-height: 0; margin: 0; }
+}
+@media (max-width: 350px) { .controls { flex-wrap: nowrap; gap: 0; } .controls button { padding: 4px 6px; font-size: 12px; } }
+
+.awning { flex: none; display: block; width: 100%; height: 34px; }
+.main { background: var(--basin); color: #fff; font-weight: 800; font-size: 18px; min-height: 54px; padding: 8px 20px; border-radius: 14px; width: 100%; }
+.main:active, .tactic:active, .plain:active, .offer:active { transform: translateY(2px); }
+.plain { background: var(--sack); min-height: 48px; padding: 6px 14px; border-radius: 14px; }
+.small { font-size: 14px; }
+
+/* Cardboard price tag */
+.tag { position: relative; background: var(--card); border-radius: 3px; padding: 26px 16px 14px; clip-path: polygon(0 0, 100% 0, 100% 62%, 98.5% 66%, 100% 71%, 99.5% 100%, 34% 100%, 31% 98.4%, 27% 100%, 0 100%, 1% 40%); }
+.tag::before { content: ""; position: absolute; top: 9px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hole, var(--shade)); }
+.hang { transform-origin: 50% -60px; }
+.string { width: 2px; margin: 0 auto; background: var(--marker); }
+.num { display: block; height: 1em; width: auto; fill: none; stroke: currentColor; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.num.write path { stroke-dasharray: 1; animation: write .22s linear both; }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Home */
+.home { align-items: center; }
+.home .hang { width: 272px; }
+.home h1 { font-size: 58px; line-height: 1.12; font-weight: 800; text-align: center; padding: 4px 0 8px; }
+.shelf { margin-top: auto; width: 100%; display: block; flex: 0 1 auto; min-height: 90px; }
+.home .foot { width: 100%; background: var(--tarp); padding: 16px 20px 20px; display: grid; gap: 10px; }
+.home .foot .plain { background: transparent; color: #fff; }
+.home .lead { text-align: center; padding: 14px 28px; max-width: 340px; }
+
+/* Mother's list */
+.list { padding: 18px 20px 20px; gap: 14px; }
+.paper { background: var(--sack); padding: 18px 18px 8px; flex: 0 1 auto; min-height: 0; overflow: auto; }
+.paper h2 { font-size: 21px; line-height: 1.4; font-weight: 800; margin-bottom: 8px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding: 9px 0; border-top: 1px solid #c9d8d5; }
+.row b { font-weight: 800; }
+.row .small { grid-column: 1; }
+.row .num { font-size: 26px; grid-column: 2; grid-row: 1 / span 2; stroke-width: 6; }
+.row.done b { text-decoration: line-through; text-decoration-thickness: 3px; }
+.money { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.money .num { font-size: 30px; }
+
+/* Haggle */
+.top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--tarp); color: #fff; }
+.top .num { display: inline-block; font-size: 20px; vertical-align: -3px; }
+.stage { position: relative; flex: 1 1 auto; min-height: 190px; overflow: hidden; }
+.stall { position: absolute; inset: 0; transform-origin: 40% 60%; transition: transform 1.3s ease-in; }
+.stall.away { transform: scale(.5); }
+.stall.back { transition: transform .3s ease-out; }
+.stall > svg.goods { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stall .person { position: absolute; left: 6%; bottom: 34px; height: min(84%, 250px); }
+.counter { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: var(--basin); }
+.cloth { position: absolute; left: 30px; bottom: 22px; width: 128px; }
+.price { position: absolute; top: 0; right: 16px; width: 150px; }
+.price .tag { min-height: 96px; --hole: #a5d2cb; }
+.price .old { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 18px; color: #56371f; }
+.price .old .num { font-size: 18px; }
+.price .now { font-size: 46px; }
+.price .now .num { max-width: 100%; }
+.drop { animation: swing .7s ease-out; }
+@keyframes swing { 0% { transform: rotate(0); } 25% { transform: rotate(5deg); } 55% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+.tea { position: absolute; right: 22px; bottom: 20px; display: flex; align-items: flex-end; gap: 8px; }
+.tea span { background: var(--sack); padding: 1px 8px; border-radius: 4px; font-size: 13px; margin-bottom: 4px; }
+.tea rect { transition: y .4s, height .4s; }
+.say { flex: none; background: var(--sack); padding: 10px 16px; min-height: 82px; display: flex; align-items: center; }
+.say p { font-size: 17px; line-height: 1.45; }
+.moves { flex: none; padding: 10px 12px 12px; display: grid; gap: 8px; }
+.tactics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tactic { background: var(--sack); min-height: 44px; padding: 3px 10px; border-radius: 4px; text-align: left; font-size: 15px; line-height: 1.3; }
+.tactic:disabled { background: transparent; color: #46585c; text-decoration: line-through; cursor: default; }
+.bid { display: grid; grid-template-columns: 48px 1fr 48px 1.15fr; gap: 6px; align-items: center; }
+.bid .plain { padding: 0; font-size: 24px; line-height: 1; }
+.bid output { display: grid; place-items: center; }
+.bid output .num { font-size: 30px; }
+.offer { background: var(--tarp); color: #fff; font-weight: 800; min-height: 48px; border-radius: 14px; padding: 4px 10px; }
+.end { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px; }
+.end .main:not(.last) { background: var(--tarp); }
+.end .main { font-size: 16px; min-height: 50px; padding: 4px 10px; }
+.glasses, .pupils, .browL { transition: transform .2s; }
+.tell .glasses { transform: translateY(9px); }
+.tell .pupils { transform: translateX(6px); }
+.tell .browL { transform: translateY(-6px); }
+.result { padding: 16px 20px 20px; background: var(--sack); display: grid; gap: 12px; }
+.result h2 { font-size: 22px; line-height: 1.35; font-weight: 800; }
+.result .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.result .pair .num { font-size: 38px; margin-top: 4px; }
+.hide { display: none !important; }
+
+/* Verdict */
+.verdict .mom { flex: 1 1 auto; min-height: 0; position: relative; background: var(--tarp); display: flex; justify-content: center; align-items: flex-end; }
+.verdict .mom svg { height: min(96%, 430px); max-width: 100%; }
+.verdict .tag { margin: -22px 24px 0; --hole: var(--tarp); text-align: center; }
+.verdict .tag h1 { font-size: 30px; line-height: 1.3; font-weight: 800; }
+.verdict .body { padding: 14px 24px 20px; display: grid; gap: 12px; }
+.verdict .quote { font-size: 18px; text-align: center; }
+.verdict .home-money { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.verdict .home-money .num { font-size: 30px; }
+
+/* Collection */
+.people { padding: 16px 16px 20px; overflow: auto; }
+.people h1 { font-size: 24px; font-weight: 800; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.grid li { background: var(--sack); padding-bottom: 10px; }
+.grid .pic { height: 118px; overflow: hidden; background: #a5d2cb; display: flex; justify-content: center; align-items: flex-end; }
+.grid .pic svg { height: 128px; margin-bottom: -10px; }
+.grid b { display: block; font-weight: 800; padding: 8px 10px 0; }
+.grid p { padding: 0 10px; font-size: 14px; line-height: 1.4; }
+.grid .unknown .pic svg { filter: brightness(0) opacity(.28); }
+
+@media (max-height: 700px) {
+  .stage { min-height: 150px; }
+  .say { min-height: 64px; padding-block: 6px; }
+  .say p { font-size: 15.5px; }
+  .moves { gap: 6px; padding-block: 8px; }
+  .tactic { font-size: 14px; }
+  .price .now { font-size: 38px; }
+  .price .tag { padding-bottom: 8px; min-height: 80px; }
+  .home h1 { font-size: 46px; }
+}
+@media (max-height: 660px) {
+  .home .hang .string { height: 14px !important; }
+  .home .hang { width: 220px; }
+  .home h1 { font-size: 38px; }
+  .home .tag { padding: 22px 12px 8px; }
+  .home .lead { padding: 10px 20px; }
+  .home .foot { padding: 12px 20px; gap: 4px; }
+  .shelf { min-height: 60px; }
+}
+@media (max-height: 600px) {
+  .stage { min-height: 128px; }
+  .stall .person { height: 90%; bottom: 24px; }
+  .counter { height: 30px; }
+  .top { padding-block: 4px; }
+  .say { min-height: 0; padding-block: 5px; }
+  .say p { font-size: 14px; line-height: 1.4; }
+  .result { padding: 8px 20px 10px; gap: 6px; }
+  .result h2 { font-size: 18px; }
+  .result .pair .num { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="controls" id="controls" aria-label="Mockup controls"></nav>
+<div class="phone"><main class="screen" id="screen"></main></div>
+
+<script>
+/* Throwaway prototype: none of this code goes into the game. */
+let lang = "am", view = "home";
+const t = (am, en) => lang === "am" ? am : en;
+const $ = (s) => document.querySelector(s);
+const birr = (n) => n.toLocaleString("en-US");
+
+/* The seller's handwriting: each digit is drawn as marker strokes. */
+const DIGITS = {
+  0: ["M20 6C5 7 5 53 20 54S35 7 19 6"], 1: ["M12 17L22 6L20 54"],
+  2: ["M7 18C8 2 34 2 32 18C31 32 10 42 7 53L35 51"],
+  3: ["M8 10C20 0 34 8 30 20C28 27 20 28 15 28C30 27 36 38 31 47C26 57 10 55 6 47"],
+  4: ["M24 6L6 38L35 36", "M27 23L25 55"], 5: ["M31 6L12 8L10 27C22 20 35 27 33 40C31 55 12 57 6 48"],
+  6: ["M28 6C14 12 6 30 8 42C10 57 32 57 32 41C32 27 12 27 9 40"], 7: ["M6 9L34 7C26 22 20 38 17 55"],
+  8: ["M21 28C6 24 7 6 20 6S34 24 20 28S4 54 20 54S36 33 21 28"], 9: ["M31 19C31 4 9 4 9 19S30 32 31 18C32 34 28 46 22 55"],
+  ",": ["M8 51L4 62"]
+};
+function num(n, { strike, write } = {}) {
+  let x = 0, k = 0;
+  const marks = [...birr(n)].map((c) => {
+    const g = `<g transform="translate(${x} 0)">${DIGITS[c].map((d) => `<path pathLength="1" style="animation-delay:${k++ * .16}s" d="${d}"/>`).join("")}</g>`;
+    x += c === "," ? 14 : 42;
+    return g;
+  }).join("");
+  const line = strike ? `<path pathLength="1" d="M-4 38L${x * .5} 27L${x + 2} 24"/>` : "";
+  return `<svg class="num${write ? " write" : ""}" viewBox="0 0 ${x} 62" role="img" aria-label="${birr(n)}${strike ? t(" (የድሮ ዋጋ)", " (old price)") : ""}">${marks}${line}</svg>`;
+}
+
+const awning = (() => {
+  let s = "";
+  for (let i = 0; i < 13; i++) s += `<path d="M${i * 30} 0h30v20a15 13 0 0 1-30 0z" fill="${i % 2 ? "#fbfdfc" : "#0b6570"}"/>`;
+  return `<svg class="awning" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+})();
+
+/* People are cut from flat shapes, lit from the left, with no outlines. */
+const HAIR = {
+  short: `<path d="M56 76C50 20 150 20 144 76C138 52 120 50 100 50S62 52 56 76"/>`,
+  afro: `<path d="M50 84C26 40 62 4 100 6S174 40 150 84C146 54 124 48 100 48S54 54 50 84"/>`,
+  bun: `<circle cx="100" cy="24" r="18"/><path d="M54 88C44 20 156 20 146 88C142 60 122 46 100 42C78 46 58 60 54 88"/>`,
+  braids: `<path d="M54 82C44 18 156 18 146 82L156 150H140L142 82C136 58 120 48 100 44C80 48 64 58 58 82L60 150H44z"/>`,
+  cap: `<path d="M50 62C50 16 140 12 148 56L166 64C140 66 70 58 50 62"/>`,
+  grey: `<path d="M55 84C50 58 56 40 68 34C60 52 62 66 60 84zM145 84C150 58 144 40 132 34C140 52 138 66 140 84z"/>`
+};
+function person(p, cls = "") {
+  return `<svg class="person ${cls}" viewBox="0 0 200 220" aria-hidden="true">
+    ${p.hair === "braids" || p.hair === "afro" ? `<g fill="${p.hc}">${HAIR[p.hair]}</g>` : ""}
+    <path d="M14 220C16 168 56 152 100 152S184 168 186 220z" fill="${p.top}"/>
+    ${p.netela ? `<path d="M14 220C16 168 56 150 84 152L126 220z" fill="#fff"/><path d="M84 152l42 68h-13L74 153z" fill="#cf2c66"/><path d="M74 153l39 67h-6L69 154z" fill="#0b6570"/>` : ""}
+    <path d="M82 120h36v34c-8 14-28 14-36 0z" fill="${p.dark}"/>
+    <circle cx="57" cy="88" r="10" fill="${p.skin}"/><circle cx="143" cy="88" r="10" fill="${p.dark}"/>
+    <path d="M58 74C58 30 142 30 142 74C142 116 122 140 100 140S58 116 58 74" fill="${p.skin}"/>
+    <path d="M104 41C130 42 142 54 142 74C142 116 122 140 100 140C122 122 122 70 104 41" fill="${p.dark}"/>
+    <g fill="${p.hc}">${p.hair === "braids" ? `<path d="M56 80C48 24 152 24 144 80C138 58 122 46 100 42C78 46 62 58 56 80"/>` : HAIR[p.hair]}</g>
+    <g fill="#fff"><ellipse cx="82" cy="84" rx="10" ry="${p.sleepy ? 4 : 7}"/><ellipse cx="119" cy="84" rx="10" ry="${p.sleepy ? 4 : 7}"/></g>
+    <g class="pupils" fill="#1b1230"><circle cx="83" cy="84" r="${p.sleepy ? 3.5 : 5}"/><circle cx="118" cy="84" r="${p.sleepy ? 3.5 : 5}"/></g>
+    <g stroke="${p.bc || p.hc}" stroke-width="5" stroke-linecap="round" fill="none"><path class="browL" d="${p.brow === "up" ? "M71 70Q81 62 92 68" : "M71 68L92 71"}"/><path d="${p.brow === "up" ? "M109 68Q120 62 130 70" : "M109 71L130 68"}"/></g>
+    <path d="M100 86l-6 18h11z" fill="${p.dark}"/>
+    ${p.beard ? `<path d="M78 114Q100 100 122 114Q100 110 78 114" fill="${p.hc}" stroke="${p.hc}" stroke-width="4" stroke-linejoin="round"/>` : ""}
+    <path d="${p.mouth === "flat" ? "M88 121h24" : p.mouth === "down" ? "M87 124Q100 115 113 124" : "M86 118Q100 131 114 118"}" stroke="#5a1f2c" stroke-width="5" stroke-linecap="round" fill="none"/>
+    ${p.glasses ? `<g class="glasses" fill="none" stroke="#241b4b" stroke-width="4"><rect x="67" y="73" width="28" height="22" rx="8"/><rect x="105" y="73" width="28" height="22" rx="8"/><path d="M95 82h10M67 80l-9-2M133 80l9-2"/></g>` : ""}
+  </svg>`;
+}
+const SELLERS = [
+  { am: "ወሬኛው", en: "The talker", tam: "ሲዋሽ መነጽሩ ይንሸራተታል፣ «እውነቴን ነው» ይላል።", ten: "When bluffing, his glasses slip and he says “I'm telling the truth.”",
+    look: { skin: "#9a5f3c", dark: "#7c4729", hc: "#2a1c1c", hair: "cap", top: "#e7a72e", beard: 1, glasses: 1, brow: "up" } },
+  { am: "ኩሯ", en: "The proud one", tam: "ስትዋሽ ዕቃውን ታስተካክላለች።", ten: "When bluffing, she straightens the goods.",
+    look: { skin: "#7a4a30", dark: "#603722", hc: "#1d1420", hair: "bun", top: "#cf2c66", mouth: "flat" } },
+  { am: "የደከመው", en: "The tired one", tam: "ሲዋሽ ይነቃል።", ten: "When bluffing, he suddenly wakes up.",
+    look: { skin: "#b0754e", dark: "#925c39", hc: "#b9b6bd", hair: "grey", top: "#5d6f9c", sleepy: 1, beard: 1, mouth: "flat", brow: "up" } },
+  { unknown: 1, look: { skin: "#8a5535", dark: "#6d4026", hc: "#1d1420", hair: "braids", top: "#0b6570" } },
+  { unknown: 1, look: { skin: "#a66b45", dark: "#895332", hc: "#1d1420", hair: "afro", top: "#e7a72e" } },
+  { unknown: 1, look: { skin: "#8a5535", dark: "#6d4026", hc: "#1d1420", hair: "short", top: "#cf2c66" } }
+];
+const MOTHER = { skin: "#95603f", dark: "#784729", hc: "#3a2c38", hair: "bun", top: "#e7a72e", netela: 1, mouth: "down", brow: "up" };
+
+const NETELA = `<svg class="cloth" viewBox="0 0 128 44" aria-hidden="true"><path d="M4 12h112l8 30H0z" fill="#fff"/><path d="M4 12L14 2h94l8 10z" fill="#dfe9e7"/><path d="M84 12h9l6 30H88zM99 12h5l7 30h-7z" fill="#cf2c66"/><path d="M93 12h6l5 30h-5z" fill="#0b6570"/></svg>`;
+const GOODS = `<svg class="goods" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="390" height="300" fill="#a5d2cb"/><g fill="#86bdb5"><path d="M0 92h390v7H0zM0 186h390v7H0z"/>
+  <path d="M12 60h70l-10 32H22zM100 92V58a14 14 0 0 1 28 0v34zM150 66h60l-8 26h-44zM16 186v-44h34v44zM300 186v-30h60v30zM232 186c-14-30 6-40 12-52h14c6 12 26 22 12 52z"/>
+  <path d="M308 92V44h30v48zM346 92V54h30v38z"/></g></svg>`;
+
+const ITEMS = [
+  { am: "ጀበና", en: "Jebena", near: 350, paid: 380 }, { am: "ጃንጥላ", en: "Umbrella", near: 400, paid: 430 },
+  { am: "ነጠላ", en: "Netela", near: 1300 }, { am: "የሻይ ብርጭቆ", en: "Tea glasses", near: 300 }, { am: "ብርድ ልብስ", en: "Blanket", near: 1500 }
+];
+const BUDGET = 5000, LEFT = 4190;
+
+/* One haggle, using the numbers from prototype/simulate.mjs */
+const TACTICS = [
+  { id: "defect", am: "ይሄ ምንድን ነው?", en: "What is this?", sam: "ይሄ ጉድለት አይደለም፣ ዲዛይን ነው።", sen: "That's not a defect. That's the design." },
+  { id: "shop", am: "እዚያ ማዶ ይረክሳል", en: "It's cheaper over there", bad: 1, sam: "እዚያ ማዶ? ታዲያ እዚያ ይሂዱ!", sen: "Over there? Then go over there!" },
+  { id: "friend", am: "ጓደኛዬን ልጠይቅ", en: "Let me ask my friend", good: 1, sam: "ጓደኛ? ይምጡ፣ ሁላችንም እናውራ! እሺ፣ ልቀንስ።", sen: "A friend? Let's all talk! Fine, I'll go lower." },
+  { id: "broke", am: "ያለኝ ይሄ ብቻ ነው", en: "This is all I have", bad: 1, sam: "ብር ሳይዙ መርካቶ መጡ?", sen: "You came to Merkato without money?" },
+  { id: "regular", am: "ደንበኛ እኮ ነኝ!", en: "I'm a regular!", good: 1, sam: "አዎ! ባለፈው ስለ ዝናቡ አወራን። ለደንበኛ እቀንሳለሁ።", sen: "Yes! We talked about the rain. For a regular, less." },
+  { id: "praise", am: "ሲያምር!", en: "How beautiful!", sam: "ያምራል አይደል? የሠራችውን ሴትዮ ታሪክ ልንገርዎት...", sen: "Isn't it? Let me tell you about the woman who made it..." }
+];
+const FLOOR = 1150, OPENING = 2400, PATIENCE = 6;
+let g;
+const fresh = () => ({ ask: OPENING, old: [], used: {}, patience: PATIENCE, bid: 1000, last: 0, row: 0, turn: 0, walked: false, busy: false, done: null, tell: false,
+  line: ["ይሄ ነጠላ በእጅ የተሠራ ነው። ለእርስዎ ብቻ 2,400።", "This netela is handmade. For you alone, 2,400."] });
+g = fresh();
+const room = () => g.ask - FLOOR;
+const TELL = ["እውነቴን ነው፣ ከዚህ በታች አልችልም።", "I'm telling the truth, I can't go lower."];
+const HONEST = ["ከዚህ በታች ኪሳራ ነው።", "Any lower and I lose money."];
+
+function settle(am, en, drop, cost) {
+  const before = g.ask;
+  g.ask = Math.round((g.ask - drop) / 10) * 10;
+  g.changed = g.ask !== before;
+  if (g.changed) g.old = [...g.old, before].slice(-2);
+  g.patience = Math.max(0, g.patience - cost);
+  g.tell = g.patience > 0 && room() / FLOOR >= .2;
+  const extra = g.patience === 0 ? ["ሻዬ አለቀ። የመጨረሻ ዋጋ ነው።", "My tea is finished. That's the last price."] : g.tell ? TELL : HONEST;
+  g.line = [am + " " + extra[0], en + " " + extra[1]];
+  g.bid = Math.min(g.bid, g.ask);
+  draw();
+}
+function useTactic(x) {
+  g.turn++; g.row = 0; g.used[x.id] = 1;
+  settle(x.sam, x.sen, room() * (x.good ? .5 : x.bad ? 0 : .15), x.bad ? 2 : 1);
+}
+function makeOffer() {
+  g.turn++; g.row++;
+  const price = g.bid;
+  if (price >= FLOOR + room() * .5) return finish(price);
+  const drop = price > g.last ? (g.ask - Math.max(price, FLOOR)) * .16 * .5 ** (g.row - 1) : 0;
+  g.last = price;
+  if (price < FLOOR * .6) return settle("በዚህ ዋጋ ክሩንም አልሸጥም!", "I wouldn't sell you the thread for that!", drop, 2);
+  if (g.row > 1) return settle("ቁጥር ብቻ? ትንሽ እንጫወት እንጂ።", "Only numbers? Let's chat a little.", drop, 1);
+  settle("ትንሽ ይጨምሩ፣ እኔም ትንሽ እቀንሳለሁ።", "Go up a little, and I'll come down a little.", drop, 1);
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function walk() {
+  g.turn++; g.row = 0; g.busy = true; g.changed = false; g.tell = false;
+  const game = g;
+  g.line = ["...", "..."]; draw();
+  requestAnimationFrame(() => $(".stall")?.classList.add("away"));
+  await wait(1600);
+  if (game !== g || view !== "haggle") return;
+  g.busy = false;
+  if (!g.walked && g.patience > 0 && room() / FLOOR >= .2) {
+    g.walked = true;
+    settle("ኧረ ይምጡ! ይምጡ! እንነጋገር!", "Hey, come back! Come back! Let's talk!", room() * (g.turn <= 2 ? .2 : .55), 1);
+  } else finish(null);
+}
+function finish(price) { g.done = { price }; g.tell = false; g.changed = false; g.line = price ? ["ጥሩ ገዙ! ይመችዎት።", "Good buy! Enjoy it."] : ["እሺ፣ በሰላም ይሂዱ።", "Alright. Go well."]; draw(); $("#screen .main")?.focus({ preventScroll: true }); }
+
+const VIEWS = {
+  home: () => `<div class="screen home">${awning}
+    <div class="hang"><div class="string" style="height:38px"></div><div class="tag"><h1>ዋጋው<br>ስንት<br>ነው?</h1></div></div>
+    <p class="lead">${t("እናቴ ወደ መርካቶ ላከችኝ። ብሩ ትንሽ ነው። ሻጮቹ ብልጥ ናቸው።", "Mom sent me to Merkato. The money is short. The sellers are smart.")}</p>
+    <svg class="shelf" viewBox="0 0 390 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M18 78h112l-16 52H34z" fill="#cf2c66"/><path d="M12 70h124v12H12z" fill="#e85a8c"/>
+      <path d="M30 42h88l-12 28H42z" fill="#e7a72e"/><path d="M26 36h96v9H26z" fill="#f2c25a"/>
+      <path d="M156 130c-12-34 8-46 14-62h20c6 16 26 28 14 62z" fill="#3a2226"/><path d="M170 46h20v24h-20z" fill="#3a2226"/><path d="M198 84c22-6 24 30 4 32" fill="none" stroke="#3a2226" stroke-width="7"/><path d="M160 88l-22-20 6-5 20 16z" fill="#3a2226"/>
+      <path d="M238 130V58l12-14h22l6 10h18v76z" fill="#fbfdfc"/><path d="M250 74h34v40h-34z" fill="#c3e3dd"/><path d="M252 34h16v12h-16z" fill="#cf2c66"/>
+      <path d="M344 20L372 130H316z" fill="#0b6570"/><path d="M344 20L352 130H336z" fill="#0f8390"/><path d="M341 4h6v20h-6z" fill="#241b4b"/>
+    </svg>
+    <div class="foot"><button class="main" data-go="list">${t("ወደ ገበያ", "Go to market")}</button><button class="plain" data-go="people">${t("የማውቃቸው ሻጮች", "Sellers I know")}</button></div></div>`,
+
+  list: () => `<div class="screen list"><div class="paper"><h2>${t("እነዚህን ግዛልኝ። እንዳትሸወድ!", "Buy me these. Don't get cheated!")}</h2><ul>
+    ${ITEMS.map((i) => `<li class="row ${i.paid ? "done" : ""}"><b>${t(i.am, i.en)}</b><span class="small">${i.paid ? t("ተገዛ", "Bought") : t("ጎረቤታችን የገዛችበት", "What our neighbor paid")}</span>${num(i.paid || i.near)}</li>`).join("")}</ul></div>
+    <div class="money"><span>${t("የቀረኝ ብር", "Money left")}</span>${num(LEFT)}</div>
+    <button class="main" data-go="haggle">${t("ነጠላ ልግዛ", "Buy the netela")}</button></div>`,
+
+  haggle: () => {
+    const level = g.patience / PATIENCE, off = g.busy ? "disabled" : "";
+    const final = g.patience === 0;
+    const moves = `<div class="moves" style="${g.busy ? "visibility:hidden" : ""}">
+      <div class="tactics ${final ? "hide" : ""}">${TACTICS.map((x, i) => `<button class="tactic" data-tactic="${i}" ${g.used[x.id] || g.busy ? "disabled" : ""}>${t(x.am, x.en)}</button>`).join("")}</div>
+      <div class="bid ${final ? "hide" : ""}"><button class="plain" data-bid="-50" aria-label="${t("50 ቀንስ", "50 less")}" ${off}>−</button><output aria-label="${t("የእኔ ዋጋ", "My offer")} ${birr(g.bid)}">${num(g.bid)}</output><button class="plain" data-bid="50" aria-label="${t("50 ጨምር", "50 more")}" ${off}>+</button><button class="offer" data-do="offer" ${off}>${t("ይህን እከፍላለሁ", "Offer this")}</button></div>
+      <div class="end"><button class="plain" data-do="walk" ${off}>${t("ልሄድ ነው", "Walk away")}</button><button class="main ${final ? "last" : ""}" data-do="accept" ${off}>${t(`በ${birr(g.ask)} ልግዛ`, `Buy for ${birr(g.ask)}`)}</button></div></div>`;
+    const d = g.done;
+    const result = d && `<div class="result">${d.price
+      ? `<h2>${d.price - FLOOR <= 120 ? t("ሻጩ ሊያለቅስ ነው!", "The seller is nearly crying!") : d.price - FLOOR <= 450 ? t("ጥሩ ዋጋ። ግን ይቀንስ ነበር።", "A good price. But there was more room.") : t("ሻጩ በደስታ ቤቱ ይሄዳል።", "The seller goes home happy.")}</h2>
+         <div class="pair"><div><span class="small">${t("የከፈልኩት", "I paid")}</span>${num(d.price)}</div><div><span class="small">${t("የሻጩ ሚስጥር ዋጋ", "Seller's secret limit")}</span>${num(FLOOR)}</div></div>`
+      : `<h2>${t("ማንም አልጠራኝም። ነጠላው ቀረ።", "Nobody called me back. No netela.")}</h2><p>${t("መሄድ የሚሠራው ሻጩ ሲዋሽ ነው።", "Walking away works when the seller is bluffing.")}</p>`}
+      <button class="main" data-go="verdict">${t("ወደ ቤት", "Go home")}</button><button class="plain" data-do="again">${t("እንደገና ልሞክር", "Try this seller again")}</button></div>`;
+    return `<div class="screen"><div class="top"><span>${t("ነጠላ፣ 3ኛ ከ5", "Netela, 3 of 5")}</span><span>${t("ብር", "Money")} ${num(LEFT)}</span></div>
+      <div class="stage"><div class="stall">${GOODS}${person(SELLERS[0].look, g.tell ? "tell" : "")}<div class="counter"></div>${NETELA}
+        <div class="tea"><span>${t("ትዕግስት", "Patience")} ${g.patience}</span><svg width="30" height="42" viewBox="0 0 30 42" aria-hidden="true"><path d="M2 0h26l-4 42H6z" fill="#fff" opacity=".75"/><clipPath id="gl"><path d="M4 2h22l-3.5 38h-15z"/></clipPath><rect x="0" width="30" y="${40 - 34 * level}" height="${34 * level}" fill="#a8481c" clip-path="url(#gl)"/></svg></div>
+        <div class="price hang ${g.changed ? "drop" : ""}"><div class="string" style="height:14px"></div><div class="tag"><div class="old">${g.old.map((o) => num(o, { strike: 1 })).join("")}</div><div class="now">${num(g.ask, { write: g.changed })}</div></div></div></div></div>
+      <div class="say"><p aria-live="polite">${t(...g.line)}</p></div>${result || moves}</div>`;
+  },
+
+  verdict: () => {
+    const p = g.done ? g.done.price : 1400, good = p && p <= 1400, home = LEFT - (p || 0) - 350 - 1600;
+    return `<div class="screen verdict"><div class="mom">${person(MOTHER)}</div>
+      <div class="tag"><h1>${!p ? t("ባዶ እጄን መጣሁ", "Came home empty-handed") : good ? t("ትንሽ ብቻ ተሸወድኩ", "Only slightly cheated") : t("ሻጩ ያስታውሰኛል", "The seller will remember me")}</h1></div>
+      <div class="body"><p class="quote">${!p ? t("«ነጠላውስ? ለጎረቤት ምን ልበል?»", "“And the netela? What do I tell the neighbor?”") : good ? t("«ጥሩ ነው። እኔ ብሄድ ግን በግማሽ እገዛው ነበር።»", "“It's fine. I'd have got it for half, though.”") : t(`«በ${birr(p)}?! ሻጩ ሰርግ ሊደግስ ነው?»`, `“${birr(p)}?! Is the seller paying for a wedding?”`)}</p>
+      <div class="home-money"><span>${t("ለእናቴ የተመለሰ ብር", "Money back to Mom")}</span>${num(home)}</div>
+      <button class="main">${t("ለጓደኛ ላክ", "Send to a friend")}</button><button class="plain" data-do="again">${t("እንደገና ወደ ገበያ", "Back to the market")}</button></div></div>`;
+  },
+
+  people: () => `<div class="screen people"><h1>${t("የማውቃቸው ሻጮች", "Sellers I know")}</h1><p>${t("ሲዋሹ ምን ያደርጋሉ?", "What do they do when they bluff?")}</p><ul class="grid">
+    ${SELLERS.map((s) => `<li class="${s.unknown ? "unknown" : ""}"><div class="pic">${person(s.look)}</div><b>${s.unknown ? t("ገና አልተዋወቅንም", "Not met yet") : t(s.am, s.en)}</b><p>${s.unknown ? t("ገበያ ውስጥ ይፈልጓቸው።", "Look for them at the market.") : t(s.tam, s.ten)}</p></li>`).join("")}</ul></div>`
+};
+const NAMES = { home: "Home", list: "List", haggle: "Haggle", verdict: "Verdict", people: "Sellers" };
+
+function draw() {
+  document.documentElement.lang = lang;
+  const active = document.activeElement?.dataset || {};
+  const key = Object.entries(active)[0];
+  $("#screen").innerHTML = VIEWS[view]();
+  $("#controls").innerHTML = Object.entries(NAMES).map(([k, n]) => `<button data-go="${k}" aria-pressed="${k === view}">${n}</button>`).join("") + `<button data-do="lang">${lang === "am" ? "English" : "አማርኛ"}</button>`;
+  if (key) document.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({ preventScroll: true });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.go) { if (d.go === "haggle" && (g.done || g.busy)) g = fresh(); view = d.go; g.changed = false; draw(); }
+  else if (d.tactic) useTactic(TACTICS[d.tactic]);
+  else if (d.bid) { g.bid = Math.max(50, Math.min(g.ask, g.bid + Number(d.bid))); g.changed = false; draw(); }
+  else if (d.do === "offer") makeOffer();
+  else if (d.do === "accept") finish(g.ask);
+  else if (d.do === "walk") walk();
+  else if (d.do === "again") { g = fresh(); view = "haggle"; draw(); }
+  else if (d.do === "lang") { lang = lang === "am" ? "en" : "am"; g.changed = false; draw(); }
+});
+draw();
+</script>
+</body>
+</html>

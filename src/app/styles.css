@@ -1,0 +1,505 @@
+@import 'tailwindcss';
+
+/* Design tokens from docs/design/design-system.md. Each one becomes a Tailwind class, such as bg-green. */
+@theme {
+  --color-green: #0a7540;
+  --color-green-dark: #096a3a;
+  --color-yellow: #fbc61a;
+  --color-red: #d2231a;
+  --color-blue: #1a5aa8;
+  --color-netela: #fffdf6;
+  --color-coffee: #34180e;
+  --color-cardboard: #ddb07a;
+  --font-sans: 'Noto Sans Ethiopic', sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-green);
+    color: var(--color-coffee);
+    font-weight: 500;
+  }
+
+  svg {
+    overflow: visible;
+  }
+
+  h1,
+  h2 {
+    font-weight: 800;
+  }
+
+  /* Coffee ring on light surfaces, white ring on dark ones. */
+  :focus-visible {
+    outline: 3px solid var(--color-coffee);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  /* Headings receive focus only so screen readers announce a new screen. */
+  [data-focus]:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* The first screen in index.html. System fonts, so that it does not wait for ours. */
+  .loading {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: sans-serif;
+    color: #fff;
+  }
+
+  .loading strong {
+    font-size: 34px;
+  }
+}
+
+@layer components {
+  /* Painted corrugated iron */
+  .wall {
+    background: repeating-linear-gradient(90deg, var(--color-green) 0 13px, var(--color-green-dark) 13px 26px);
+  }
+
+  /* Woven netela border */
+  .tibeb {
+    flex: none;
+    height: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath fill='%23d2231a' d='M0 0h24v18H0z'/%3E%3Cpath fill='%23fbc61a' d='M0 0h24v2H0zM0 16h24v2H0zM12 3l9 6-9 6-9-6z'/%3E%3Cpath fill='%230a7540' d='M12 6l4.5 3-4.5 3-4.500-3zM0 5l5 4-5 4zM24 5l-5 4 5 4z'/%3E%3C/svg%3E")
+      repeat-x center / 24px 18px;
+  }
+
+  /* Mesob basket pattern on the seller's counter */
+  .mesob {
+    height: 38px;
+    background: var(--color-red)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath fill='%23fbc61a' d='M0 0h38v4H0zM0 34h38v4H0zM19 6l15 13-15 13L4 19z'/%3E%3Cpath fill='%230a7540' d='M19 12l8 7-8 7-8-7z'/%3E%3Cpath fill='%23fffdf6' d='M0 12l7 7-7 7zM38 12l-7 7 7 7z'/%3E%3C/svg%3E")
+      repeat-x center / 38px 38px;
+  }
+
+  .awning {
+    height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath fill='%23d2231a' d='M0 0h30v11a15 12 0 0 1-30 0z'/%3E%3Cpath fill='%23fbc61a' d='M30 0h30v11a15 12 0 0 1-30 0z'/%3E%3C/svg%3E")
+      repeat-x 0 0 / 60px 24px;
+  }
+
+  .painted-sign {
+    color: var(--color-yellow);
+    text-shadow: 4px 4px 0 var(--color-red);
+  }
+
+  /* Torn cardboard with a hole for the string */
+  .cardboard {
+    position: relative;
+    padding: 24px 14px 12px;
+    background: var(--color-cardboard);
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 98.5% 66%, 100% 71%, 99.5% 100%, 34% 100%, 31% 97%, 27% 100%, 0 100%, 1% 40%);
+  }
+
+  .cardboard::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-green-dark);
+  }
+}
+
+/* The screens. Sizes shrink on short phones, at the end of this file. */
+@layer components {
+  .screen {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* A definite height, so that the street can shrink to fit. */
+  .home {
+    height: 100dvh;
+    min-height: 500px;
+    overflow: hidden;
+  }
+  .home h1 {
+    padding: 18px 10px 0;
+    font-size: 62px;
+    line-height: 1.14;
+    text-align: center;
+  }
+
+  .peek {
+    display: flex;
+    min-height: 90px;
+    max-height: 210px;
+    flex: 1 1 130px;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .peek svg {
+    height: 250px;
+    flex: none;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 190px;
+    flex: 1 1 190px;
+    overflow: hidden;
+    background: #f3dfae;
+  }
+  .stall {
+    position: absolute;
+    inset: 0;
+    transform-origin: 40% 70%;
+    transition: transform 1.3s ease-in;
+  }
+  .stall.away {
+    transform: scale(0.42);
+  }
+  .stall > * {
+    position: absolute;
+  }
+  .stall > .awning {
+    inset: 0 0 auto;
+  }
+  .stall > .mesob {
+    inset: auto 0 0;
+  }
+  .stall > .seller {
+    bottom: 26px;
+    left: -2px;
+    height: min(88%, 290px);
+  }
+  .stall > .item {
+    bottom: 22px;
+    left: 20px;
+    width: 104px;
+  }
+  .stall > .sheep {
+    right: 2px;
+    bottom: 26px;
+    width: 96px;
+  }
+  .stall > .tea {
+    right: 100px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .stall > .price {
+    top: 0;
+    right: 12px;
+    width: 150px;
+    transform-origin: 50% -60px;
+  }
+  .price .cardboard {
+    min-height: 92px;
+  }
+  .stall > .friend {
+    bottom: 30px;
+    left: 45%;
+    height: 45%;
+    animation: rise 0.3s cubic-bezier(0.2, 1.6, 0.5, 1) both;
+  }
+  /* Over the sheep, because the face and the price must stay visible. */
+  .stall > .friend-says {
+    right: 8px;
+    bottom: 34px;
+    z-index: 2;
+    padding: 2px 10px;
+    border-radius: 12px 12px 12px 0;
+    background: var(--color-netela);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .price .string {
+    width: 2px;
+    height: 14px;
+    margin: 0 auto;
+    background: var(--color-netela);
+  }
+  .stall > .shout {
+    top: 22px;
+    left: 4px;
+  }
+
+  .shout {
+    z-index: 3;
+    display: grid;
+    width: 132px;
+    height: 92px;
+    place-items: center;
+    color: var(--color-red);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(-9deg);
+    animation: pop 0.35s cubic-bezier(0.2, 1.9, 0.5, 1) both;
+  }
+
+  .says {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--color-netela);
+    font-size: 17px;
+    line-height: 1.42;
+  }
+
+  .mom {
+    position: relative;
+    min-height: 210px;
+    flex: 1 1 210px;
+    overflow: hidden;
+  }
+  .mom > * {
+    position: absolute;
+  }
+  .mom > .person {
+    bottom: 0;
+    left: calc(50% - 35px);
+    height: min(92%, 430px);
+    transform: translateX(-50%);
+  }
+  .mom > .animal {
+    right: 0;
+    bottom: 34px;
+    width: 152px;
+  }
+  .mom > .shout {
+    top: 12px;
+    left: 10px;
+    width: 156px;
+    height: 104px;
+  }
+}
+
+/* Small movements. Each one repeats something a person or animal would do. */
+.taxi {
+  transition: transform 0.75s cubic-bezier(0.6, -0.25, 0.9, 0.6);
+}
+.taxi.leaving {
+  transform: translateX(470px);
+}
+.calling {
+  transform-origin: 190px 178px;
+  animation: calling 1.1s ease-in-out infinite alternate;
+}
+.chewing {
+  animation: chewing 0.5s ease-in-out infinite alternate;
+}
+.slipped {
+  transform: translateY(17px) rotate(5deg);
+  transform-origin: 120px 100px;
+}
+.mood-shock .hat {
+  transform: translateY(-34px) rotate(-12deg);
+  transform-origin: 120px 60px;
+}
+.part {
+  transition: transform 0.18s;
+}
+.writing path {
+  stroke-dasharray: 1;
+  animation: writing 0.22s linear both;
+}
+.swinging {
+  animation: swinging 0.8s ease-out;
+}
+.seller.mood-shock,
+.seller.mood-angry {
+  animation: shaking 0.09s linear 7 alternate;
+}
+.seller.mood-money {
+  animation: hopping 0.28s ease-out 4 alternate;
+}
+@keyframes writing {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes swinging {
+  25% {
+    transform: rotate(9deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes shaking {
+  from {
+    translate: -4px 0;
+  }
+  to {
+    translate: 4px 0;
+  }
+}
+@keyframes hopping {
+  to {
+    translate: 0 -9px;
+  }
+}
+@keyframes pop {
+  from {
+    transform: rotate(8deg) scale(0.2);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes calling {
+  to {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes chewing {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translate(3px, 2px);
+  }
+}
+
+@media (max-height: 740px) {
+  .home h1 {
+    padding-top: 10px;
+    font-size: 46px;
+  }
+  .stage {
+    min-height: 150px;
+    flex-basis: 150px;
+  }
+  .stall > .price {
+    width: 130px;
+  }
+  .price .cardboard {
+    min-height: 72px;
+    padding: 20px 10px 6px;
+  }
+  .stall > .sheep {
+    width: 70px;
+  }
+  .stall > .tea {
+    right: 74px;
+  }
+  .stall > .item {
+    width: 84px;
+  }
+  /* Small enough to leave the eyes free. */
+  .stall > .seller {
+    height: 80%;
+  }
+  .stall > .shout {
+    top: 0;
+    left: 2px;
+    width: 92px;
+    height: 58px;
+    font-size: 17px;
+  }
+  .says {
+    min-height: 62px;
+    padding-block: 5px;
+    font-size: 15.5px;
+  }
+  .mom > .animal {
+    width: 118px;
+  }
+  .mom > .shout {
+    width: 122px;
+    height: 80px;
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 600px) {
+  .home h1 {
+    font-size: 36px;
+  }
+  .stage {
+    min-height: 126px;
+    flex-basis: 126px;
+  }
+  .stall > .mesob {
+    height: 28px;
+    background-size: 28px 28px;
+  }
+  .stall > .seller,
+  .stall > .sheep {
+    bottom: 18px;
+  }
+  .stall > .item {
+    bottom: 14px;
+    width: 72px;
+  }
+  .stall > .tea {
+    right: 56px;
+    bottom: 6px;
+  }
+  .stall > .sheep {
+    width: 50px;
+  }
+  .stall > .price {
+    right: 8px;
+    width: 104px;
+  }
+  .price .string {
+    height: 3px;
+  }
+  .price .cardboard {
+    min-height: 0;
+    padding: 11px 8px 4px;
+  }
+  .price .cardboard::before {
+    top: 3px;
+    width: 7px;
+    height: 7px;
+  }
+  .tea svg {
+    width: 22px;
+    height: 31px;
+  }
+  .peek {
+    min-height: 46px;
+  }
+  .list li {
+    padding-block: 2px;
+  }
+  .list > button {
+    margin-bottom: 8px;
+  }
+  .says {
+    min-height: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
